@@ -1,0 +1,856 @@
+/* ============================================================
+   Disclaimer — FreePhoneWirelessZone — scoped styles (dwz-)
+   Header & footer excluded.
+   ============================================================ */
+
+/* ---------- Root scope + theme ---------- */
+.dwz-page {
+  --navy: #0d2345;
+  --blue: #1959eb;
+  --blue2: #3477ff;
+  --pale: #eef5ff;
+  --ice: #f5f8fe;
+  --line: #e0e8f3;
+  --muted: #61738e;
+  --white: #fff;
+  --shadow: 0 20px 55px rgba(20, 48, 92, 0.075);
+
+  margin: 0;
+  color: var(--navy);
+  font-family: Manrope, 'DM Sans', Arial, sans-serif;
+  background: #fff;
+  min-height: 100vh;
+}
+.dwz-page *,
+.dwz-page *::before,
+.dwz-page *::after { box-sizing: border-box; }
+
+.dwz-page button,
+.dwz-page input { font: inherit; }
+.dwz-page button,
+.dwz-page a { -webkit-tap-highlight-color: transparent; }
+.dwz-page a { text-decoration: none; }
+.dwz-page button { cursor: pointer; }
+.dwz-page a:focus-visible,
+.dwz-page button:focus-visible {
+  outline: 3px solid #68b7ff;
+  outline-offset: 4px;
+}
+
+.dwz-page h1,
+.dwz-page h2,
+.dwz-page h3,
+.dwz-page h4,
+.dwz-page p { margin-top: 0; }
+
+.dwz-wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 32px;
+}
+
+/* ---------- Buttons ---------- */
+.dwz-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 9px;
+  background: #1959eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #1959eb;
+  transition: 0.25s;
+  text-decoration: none;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.dwz-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px #155de92e;
+}
+.dwz-button-ghost {
+  background: #fff;
+  color: #173c83;
+  border-color: #d6e4fb;
+}
+.dwz-button-ghost:hover {
+  background: #f1f6ff;
+  box-shadow: none;
+}
+
+/* ---------- Eyebrow ---------- */
+.dwz-eyebrow {
+  color: #1c66e9;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  font-weight: 800;
+}
+.dwz-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: #278cff;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.dwz-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, #fbfdff 0%, #eff6ff 53%, #e7f1ff 100%);
+  border-bottom: 1px solid #e0ecff;
+}
+.dwz-hero::before {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid #c6defb;
+  border-radius: 50%;
+  right: -155px;
+  top: -250px;
+  box-shadow:
+    0 0 0 52px #cfe2ff37,
+    0 0 0 105px #cfe2ff21;
+  pointer-events: none;
+}
+.dwz-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  min-height: 510px;
+  gap: 50px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  position: relative;
+}
+
+.dwz-crumb {
+  font-size: 11px;
+  color: #6a7d95;
+  margin-bottom: 38px;
+}
+.dwz-crumb span { margin: 0 8px; }
+
+.dwz-hero h1 {
+  font-size: clamp(55px, 6vw, 88px);
+  letter-spacing: -5px;
+  line-height: 1.03;
+  margin: 16px 0 20px;
+  font-weight: 800;
+}
+.dwz-hero h1 em {
+  color: #1d61ee;
+  font-style: normal;
+}
+
+.dwz-lead {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #536986;
+  max-width: 550px;
+}
+
+.dwz-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px 0;
+}
+.dwz-meta {
+  font-size: 11px;
+  color: #49617d;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dwz-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #30b69a;
+  display: inline-block;
+}
+.dwz-hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Hero art */
+.dwz-hero-art {
+  position: relative;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dwz-orbit {
+  position: absolute;
+  border: 1px dashed #c5d9f4;
+  border-radius: 50%;
+  width: 350px;
+  height: 350px;
+}
+.dwz-orbit-two {
+  width: 275px;
+  height: 275px;
+  transform: rotate(19deg);
+}
+.dwz-doc {
+  position: relative;
+  width: 268px;
+  min-height: 300px;
+  border: 1px solid #d8e5fa;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 65px #2f5ca32c;
+  transform: rotate(-5deg);
+  padding: 25px;
+  animation: dwzFloat 5.5s ease-in-out infinite;
+}
+.dwz-doc::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-style: solid;
+  border-width: 0 46px 46px 0;
+  border-color: transparent #e4efff transparent transparent;
+  border-radius: 0 16px 0 0;
+}
+.dwz-doc-icon {
+  background: #eaf2ff;
+  color: #1a63ef;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+.dwz-doc-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 17px 0 4px;
+  letter-spacing: -1px;
+}
+.dwz-doc-sub {
+  font-size: 10px;
+  color: #71829a;
+  line-height: 1.7;
+}
+.dwz-skeleton {
+  height: 7px;
+  background: #e5edf8;
+  border-radius: 7px;
+  margin-top: 13px;
+}
+.dwz-skeleton-short { width: 65%; }
+.dwz-skeleton-med { width: 85%; }
+.dwz-doc-stamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #edf6ff;
+  color: #185cd0;
+  border-radius: 9px;
+  padding: 9px;
+  margin-top: 22px;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+.dwz-float-pill {
+  position: absolute;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 0 13px 34px #234b8e24;
+  border: 1px solid #dfeafa;
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  animation: dwzFloat 5s ease-in-out infinite;
+}
+.dwz-float-pill-one { top: 31px; right: -7px; }
+.dwz-float-pill-two { bottom: 23px; left: -20px; animation-delay: -2s; }
+.dwz-float-pill i {
+  font-style: normal;
+  color: #1469e9;
+  font-size: 19px;
+}
+
+@keyframes dwzFloat {
+  50% { transform: translateY(-8px) rotate(-5deg); }
+}
+
+/* ============================================================
+   QUICK GRID
+   ============================================================ */
+.dwz-quick {
+  background: #fff;
+  padding: 30px 0;
+}
+.dwz-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.dwz-quick-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-right: 1px solid #e1e9f5;
+  padding: 5px 15px;
+}
+.dwz-quick-item:last-child { border: 0; }
+.dwz-quick-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #eaf3ff;
+  color: #1d65ec;
+  font-size: 18px;
+}
+.dwz-quick-item b {
+  font-size: 11px;
+  display: block;
+}
+.dwz-quick-item span {
+  color: #6a7d98;
+  font-size: 10px;
+  line-height: 1.6;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+.dwz-section { padding: 90px 0; }
+.dwz-soft { background: #f5f8fd; }
+.dwz-center { text-align: center; }
+
+.dwz-h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -1.8px;
+  line-height: 1.22;
+  margin: 13px 0 14px;
+}
+.dwz-sub {
+  color: #6a7b94;
+  line-height: 1.8;
+  font-size: 13px;
+  max-width: 670px;
+}
+.dwz-center .dwz-sub { margin: auto; }
+
+/* ============================================================
+   LAYOUT (sidebar + article)
+   ============================================================ */
+.dwz-layout {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  gap: 45px;
+  align-items: start;
+}
+
+/* ---------- Sidebar ---------- */
+.dwz-side {
+  position: sticky;
+  top: 24px;
+  border: 1px solid #e2eaf6;
+  border-radius: 16px;
+  padding: 22px;
+  background: #fff;
+  box-shadow: 0 8px 26px #1b3b7c0a;
+}
+.dwz-side-title {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #8292a9;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+.dwz-side-links {
+  display: grid;
+  gap: 3px;
+}
+.dwz-side-links button {
+  border: 0;
+  background: transparent;
+  color: #687b96;
+  text-align: left;
+  padding: 11px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.dwz-side-links button span {
+  font-weight: 800;
+  color: #a0b3cf;
+  font-size: 10px;
+}
+.dwz-side-links button:hover,
+.dwz-side-links button.dwz-active {
+  background: #eaf2ff;
+  color: #155ce7;
+}
+.dwz-side-links button.dwz-active span { color: #155ce7; }
+
+.dwz-progress-box {
+  background: #f2f7ff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 19px;
+}
+.dwz-progress-box b { font-size: 11px; }
+.dwz-progress-line {
+  height: 5px;
+  border-radius: 10px;
+  background: #dce7fa;
+  margin: 11px 0 7px;
+  overflow: hidden;
+}
+.dwz-progress-line i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #2369f0;
+  transition: width 0.2s;
+}
+.dwz-progress-box small {
+  color: #657b9a;
+  font-size: 10px;
+}
+
+.dwz-toc-toggle { display: none; }
+
+/* ---------- Article ---------- */
+.dwz-article-intro {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  border-bottom: 1px solid #e4ebf5;
+  padding-bottom: 34px;
+  margin-bottom: 35px;
+}
+.dwz-big-no {
+  font-size: 45px;
+  color: #d7e5fc;
+  line-height: 1;
+  font-weight: 800;
+}
+.dwz-article-intro h2 {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin: 2px 0 12px;
+}
+.dwz-article-intro p,
+.dwz-content p {
+  color: #61748e;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.dwz-content { scroll-margin-top: 24px; }
+.dwz-content h3 {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin: 0 0 13px;
+}
+.dwz-content h4 { font-size: 13px; margin: 15px 0 8px; }
+.dwz-content p { margin: 0 0 15px; }
+.dwz-content ul {
+  padding-left: 20px;
+  color: #5c6f89;
+  font-size: 12px;
+  line-height: 2;
+}
+.dwz-content li {
+  padding-left: 4px;
+  margin: 3px 0;
+}
+
+.dwz-divider {
+  border-top: 1px solid #e5edf7;
+  margin: 37px 0;
+}
+.dwz-number-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #2870ef;
+  margin-bottom: 10px;
+}
+.dwz-inline {
+  color: #1766ed;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #b9d3ff;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Statement ---------- */
+.dwz-statement {
+  border: 1px solid #d6e5ff;
+  background: linear-gradient(120deg, #eaf3ff, #f9fcff);
+  padding: 28px 32px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  margin: 30px 0 38px;
+  position: relative;
+  overflow: hidden;
+}
+.dwz-statement::after {
+  content: '◎';
+  font-size: 170px;
+  color: #2073ff09;
+  position: absolute;
+  right: -25px;
+  top: -75px;
+  pointer-events: none;
+}
+.dwz-shield {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #fff;
+  color: #226af0;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+}
+.dwz-statement h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+.dwz-statement p { margin: 0; }
+
+/* ---------- Notice cards ---------- */
+.dwz-notices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 32px;
+}
+.dwz-notice-card {
+  background: #fff;
+  border: 1px solid #e0eaf7;
+  border-radius: 12px;
+  padding: 17px;
+  transition: 0.25s;
+}
+.dwz-notice-card:hover {
+  transform: translateY(-4px);
+  border-color: #92b9ff;
+  box-shadow: 0 13px 25px #1b62e50c;
+}
+.dwz-notice-card .dwz-symbol {
+  color: #2268e8;
+  font-size: 18px;
+}
+.dwz-notice-card b {
+  font-size: 12px;
+  display: block;
+  margin: 9px 0;
+}
+.dwz-notice-card p {
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- Comparison ---------- */
+.dwz-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 22px 0;
+}
+.dwz-cmp {
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #dce8fb;
+  background: #f9fbff;
+}
+.dwz-cmp:nth-child(2) { background: #eef5ff; }
+.dwz-cmp .dwz-icon {
+  font-size: 22px;
+  color: #2669e9;
+}
+.dwz-cmp h4 { font-size: 14px; margin: 12px 0; }
+.dwz-cmp p { margin: 0; }
+
+/* ---------- Blue band ---------- */
+.dwz-blueband {
+  background: linear-gradient(115deg, #09244f, #114bb5);
+  color: #fff;
+  border-radius: 18px;
+  padding: 31px;
+  margin: 37px 0;
+  position: relative;
+  overflow: hidden;
+}
+.dwz-blueband::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #75bbff30;
+  border-radius: 50%;
+  right: -90px;
+  top: -100px;
+  box-shadow: 0 0 0 45px #75bbff12;
+  pointer-events: none;
+}
+.dwz-blueband h3 { color: #fff; }
+.dwz-blueband p,
+.dwz-blueband li { color: #c9dcff; }
+.dwz-blueband ul { margin-bottom: 0; }
+
+/* ---------- Tag ---------- */
+.dwz-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: #dcecff;
+  color: #185ad4;
+  padding: 7px 10px;
+  border-radius: 30px;
+  text-transform: uppercase;
+}
+
+/* ---------- Link strip ---------- */
+.dwz-link-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+.dwz-link-strip a {
+  background: #edf4ff;
+  color: #1a62e0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+.dwz-link-strip a:hover {
+  background: #dcecff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Rule row ---------- */
+.dwz-rule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 25px 0;
+}
+.dwz-rule-row .dwz-rule {
+  border-top: 3px solid #2170ef;
+  padding: 17px 3px;
+}
+.dwz-rule b { font-size: 13px; }
+.dwz-rule p { margin-top: 9px; }
+
+/* ---------- Contact card ---------- */
+.dwz-contact-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 25px;
+  background: linear-gradient(125deg, #e9f3ff, #f9fcff);
+  border: 1px solid #dbe8fc;
+  border-radius: 19px;
+  padding: 34px;
+  align-items: center;
+}
+.dwz-contact-card h3 {
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+.dwz-contact-card p { line-height: 1.8; }
+
+.dwz-contact-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+.dwz-email {
+  background: #fff;
+  border: 1px solid #d6e4f7;
+  padding: 16px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: #1d57aa;
+}
+.dwz-copy {
+  background: #174fe0;
+  color: #fff;
+  border: 0;
+  padding: 13px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+}
+.dwz-copy:hover { background: #073dbd; }
+
+/* ============================================================
+   BOTTOM (related policies)
+   ============================================================ */
+.dwz-bottom {
+  padding: 80px 0;
+  background: #f5f8fe;
+}
+.dwz-bottom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.dwz-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.dwz-policy-link {
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e2eaf7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.25s;
+}
+.dwz-policy-link:hover {
+  border-color: #4f95ff;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.dwz-policy-link span {
+  color: #1d63eb;
+  font-size: 20px;
+}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.dwz-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s, transform 0.55s;
+}
+.dwz-reveal.dwz-show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .dwz-hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+    gap: 10px;
+  }
+  .dwz-hero-art { height: 340px; }
+  .dwz-layout { grid-template-columns: 1fr; }
+  .dwz-side { position: static; }
+  .dwz-side-links { grid-template-columns: repeat(2, 1fr); }
+  .dwz-quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .dwz-quick-item:nth-child(2) { border-right: 0; }
+  .dwz-comparison { gap: 10px; }
+}
+
+@media (max-width: 600px) {
+  .dwz-wrap { padding: 0 19px; }
+  .dwz-hero h1 { font-size: 57px; letter-spacing: -3px; }
+  .dwz-crumb { margin-bottom: 22px; }
+  .dwz-hero-art { height: 300px; }
+  .dwz-orbit { width: 290px; height: 290px; }
+  .dwz-orbit-two { width: 235px; height: 235px; }
+  .dwz-doc { transform: rotate(-4deg) scale(0.87); animation: none; }
+  .dwz-float-pill-one { right: 0; top: 10px; }
+  .dwz-float-pill-two { left: 0; bottom: 6px; }
+  .dwz-quick-grid { grid-template-columns: 1fr 1fr; }
+  .dwz-quick-item { padding: 10px 4px; gap: 7px; border: 0; }
+  .dwz-quick-icon { width: 30px; height: 30px; font-size: 14px; }
+  .dwz-section { padding: 58px 0; }
+
+  /* Mobile TOC toggle */
+  .dwz-toc-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 0 0 12px;
+    color: var(--navy);
+  }
+  .dwz-side-title { display: none; }
+  .dwz-side-links { display: none; grid-template-columns: 1fr; }
+  .dwz-side-links.dwz-open { display: grid; }
+
+  .dwz-notices,
+  .dwz-policy-grid { grid-template-columns: 1fr; }
+  .dwz-comparison,
+  .dwz-rule-row { grid-template-columns: 1fr; }
+  .dwz-statement { grid-template-columns: 1fr; padding: 24px; }
+  .dwz-contact-card { grid-template-columns: 1fr; padding: 23px; }
+  .dwz-bottom-header { display: block; }
+  .dwz-h2 { font-size: 30px; }
+  .dwz-hero-btns .dwz-button { width: 100%; }
+  .dwz-article-intro { gap: 13px; }
+  .dwz-big-no { font-size: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dwz-page *,
+  .dwz-page *::before,
+  .dwz-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .dwz-reveal { opacity: 1; transform: none; }
+}
