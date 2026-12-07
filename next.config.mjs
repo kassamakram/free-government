@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   optimizeFonts: false,
-  outputFileTracing: false,
+  output: 'standalone',
   images: {
     unoptimized: true,
     remotePatterns: [
