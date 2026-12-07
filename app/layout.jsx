@@ -3,6 +3,9 @@ import './globals.css';
 export const metadata = {
   title: 'FreePhoneWirelessZone — Free Government Phone 2026 Lifeline Eligibility & Application',
   description: 'Free Government Phone 2026 - Comprehensive information about checking eligibility, Lifeline program rules, supported phone models, and applying online.',
+  robots: {
+    index: false,
+  },
 };
 
 export const viewport = {
