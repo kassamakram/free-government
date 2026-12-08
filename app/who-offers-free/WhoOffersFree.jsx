@@ -1,492 +1,353 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import './who-offers-free.css';
+import { useState } from "react";
+import {
+  Smartphone, ArrowLeftRight, CalendarClock, ShieldAlert, CalendarDays,
+  BadgeDollarSign, ClipboardCheck, CirclePlus, ReceiptText, RefreshCcw,
+  Crown, Clock3, BookOpenCheck, ArrowUpRight, ShieldCheck, Plus, Minus,
+  ArrowUp, ChevronRight, Send, Share2, Link2, Mail, MessageCircle,
+} from "lucide-react";
+import "./who-offers-free.css";
 
-const CARRIERS = [
-  {
-    id: 'verizon',
-    name: 'Verizon',
-    type: 'Postpaid',
-    deal: 'Free iPhone 16 with trade-in + new unlimited line',
-    points: [
-      'Requires eligible trade-in (iPhone 12 or newer)',
-      'New line on premium unlimited plan',
-      '36-month installment credit, not instant',
-    ],
-  },
-  {
-    id: 'att',
-    name: 'AT&T',
-    type: 'Postpaid',
-    deal: 'Up to $1,000 off iPhone with trade-in',
-    points: [
-      'Trade-in required, value tiered by model',
-      'Eligible unlimited plan required',
-      'Credit spread over 36 months',
-    ],
-  },
-  {
-    id: 'tmobile',
-    name: 'T-Mobile',
-    type: 'Postpaid',
-    deal: 'Free iPhone 16 via trade-in on Go5G Next',
-    points: [
-      'Trade-in required on premium plan tier',
-      'Additional line activation may be required',
-      'Credit paid over 24 monthly bill credits',
-    ],
-  },
-  {
-    id: 'spectrum',
-    name: 'Spectrum Mobile',
-    type: 'Postpaid (cable)',
-    deal: 'Free phone with new line + Spectrum Internet',
-    points: [
-      'Active Spectrum Internet subscription required',
-      'New mobile line required',
-      'Model availability varies by region',
-    ],
-  },
-  {
-    id: 'xfinity',
-    name: 'Xfinity Mobile',
-    type: 'Postpaid (cable)',
-    deal: 'Free iPhone SE with new Unlimited line',
-    points: [
-      'Xfinity Internet subscription required',
-      'New line on Unlimited or By the Gig',
-      'Credit applied over 24 months',
-    ],
-  },
-  {
-    id: 'cricket',
-    name: 'Cricket Wireless',
-    type: 'Prepaid',
-    deal: 'Free 5G phone with number port + qualifying plan',
-    points: [
-      'Port-in from another carrier required',
-      'Plan tier minimum applies',
-      'Rebate card or instant discount varies',
-    ],
-  },
+const IMG = {
+  hero: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+};
+
+const NAV = ["Home", "Carrier comparison", "Prepaid phones", "FAQs", "Guides"];
+
+const STRIP = [
+  [Smartphone, "Postpaid & prepaid"],
+  [ArrowLeftRight, "Switching requirements"],
+  [CalendarClock, "Commitments & bill credits"],
+  [ShieldAlert, "Potential hidden costs"],
 ];
 
-const COMPARISON_ROWS = [
-  ['Verizon', 'Postpaid', 'Yes', 'Up to $1,000', '36 mo. credit', 'Requires trade-in'],
-  ['AT&T', 'Postpaid', 'Yes', 'Up to $1,000', '36 mo. credit', 'Requires trade-in'],
-  ['T-Mobile', 'Postpaid', 'Yes', 'Up to $1,000', '24 mo. credit', 'Requires trade-in'],
-  ['Spectrum Mobile', 'Postpaid (cable)', 'Yes', 'Free phone', '24 mo. credit', 'Requires internet'],
-  ['Xfinity Mobile', 'Postpaid (cable)', 'Yes', 'Free phone', '24 mo. credit', 'Requires internet'],
-  ['Cricket Wireless', 'Prepaid', 'Yes', 'Free phone', 'Instant or rebate', 'Requires port-in'],
-  ['Metro by T-Mobile', 'Prepaid', 'Yes', 'Free phone', 'Instant', 'Requires port-in'],
-  ['Visible', 'Prepaid', 'No', '—', '—', 'N/A'],
-  ['Mint Mobile', 'Prepaid', 'No', '—', '—', 'N/A'],
-  ['US Mobile', 'Prepaid (MVNO)', 'No', '—', '—', 'N/A'],
+const TOC = [
+  "Why carriers offer free phones",
+  "How switching deals work",
+  "Major postpaid carriers",
+  "Prepaid carrier comparison",
+  "Best prepaid offer",
+  "Best port-in deals",
+  "Conclusion",
+  "FAQs",
 ];
 
-const REQUIREMENTS = [
-  { icon: '📱', title: 'Eligible trade-in device', desc: 'Most postpaid deals require a recent iPhone, Samsung, or Pixel in good working condition.' },
-  { icon: '📝', title: 'New line of service', desc: 'Deals are usually tied to activating a new line—not an upgrade on an existing line.' },
-  { icon: '💳', title: 'Qualifying plan tier', desc: 'The free-phone promise often depends on a premium unlimited plan rather than a budget tier.' },
-  { icon: '🔒', title: '24–36 month commitment', desc: 'The phone is only "free" if you stay for the full installment period. Early payoff can forfeit credits.' },
-  { icon: '🏠', title: 'Bundled service (cable deals)', desc: 'Spectrum and Xfinity require an active internet subscription with their mobile service.' },
-  { icon: '🔢', title: 'Number port-in (prepaid deals)', desc: 'Cricket, Metro, and similar prepaid brands often require porting your number from another carrier.' },
+const WHY_CARDS = [
+  [CalendarDays, "Monthly plan"],
+  [BadgeDollarSign, "Upfront charges"],
+  [ClipboardCheck, "Any requirements you'll need to meet throughout the promotion"],
 ];
 
-const HIDDEN_COSTS = [
-  { icon: '💰', title: 'Activation fees', desc: '$35+ per line is common for postpaid. Prepaid brands occasionally waive this.' },
-  { icon: '📈', title: 'Plan price difference', desc: 'The "free phone" tier can cost $20–$40 more per month than a basic unlimited plan.' },
-  { icon: '🔁', title: 'Early payoff penalty', desc: 'Pay off the phone early and you may forfeit all remaining promotional credits.' },
-  { icon: '🧾', title: 'Taxes and surcharges', desc: 'Sales tax on the full retail price is usually charged upfront, plus monthly surcharges.' },
+const HOW_CARDS = [
+  [ArrowLeftRight, "Switching your number"],
+  [CirclePlus, "Add a new line"],
+  [ReceiptText, "Monthly bill credits"],
+  [RefreshCcw, "Trade-in requirements"],
+  [Crown, "Subscription to premium unlimited plans"],
 ];
 
-const POSTPAID = [
-  'Device is subsidized via monthly bill credits',
-  'Typically requires a premium unlimited plan',
-  'Often includes trade-in of an older device',
-  'Longer commitment (24–36 months) for full discount',
-  'Free phone usually applies to a specific base model',
+const HOW_FAQ = [
+  ["Does a trade-in have to be in perfect condition?", "Not always. Most carriers accept phones that power on, hold a charge and have no cracked screen or water damage, but the trade-in value depends on the model and condition."],
+  ["Is it worth switching just for a free phone?", "It can be, if the plan price and coverage already suit you. Compare the total cost of ownership over the full promotion period, not only the phone price."],
+  ["Should you worry about hidden fees when switching?", "Yes. Activation fees, plan upgrade requirements and unpaid device balances on your old phone can reduce the value of a free phone offer."],
 ];
 
-const PREPAID = [
-  'Discount is often instant or as a rebate card',
-  'Plan cost is typically lower month-to-month',
-  'No credit check in most cases',
-  'Port-in from another carrier usually required',
-  'Free-phone offers rotate and expire quickly',
+const POSTPAID_COLS = ["Comparison point", "AT&T", "T-Mobile", "Verizon"];
+const POSTPAID_ROWS = [
+  ["Primary Free Phone Offers",
+    "$0 iPhone 17 Pro-Samsung Galaxy S26+ or Google Pixel 10 Pro with an eligible trade-in. Also offers the Samsung Galaxy A17 5G free when adding a new line + a qualifying unlimited plan.",
+    "Samsung Galaxy S26 Ultra free on the Experience Beyond plan (via 24 month credits) Also offers select Free/lower-tier phones with qualifying trade-ins and eligible plans.",
+    "Free iPhone 17 Pro, Google Pixel 10 Pro, and Samsung Galaxy S26 with an eligible trade-in and premium unlimited plan. Also offers devices like the iPhone 16 and Google Pixel 10 with new line promotions."],
+  ["How You Qualify",
+    "Switch to AT&T: choose an eligible Unlimited plan and trade in an eligible phone or add a new line.",
+    "Switch to T-Mobile: enroll in a qualifying Experience or Go5G plan and meet the requirements of the selected promotion.",
+    "Switch to Verizon: activate a qualifying Unlimited plan and meet the trade-in or new line requirements."],
+  ["Trade-In Required?",
+    "Required for most flagship phones. Entry-level phones may only require adding a new line.",
+    "Many flagship promotions require a trade-in; some promotions offer don't.",
+    "Required for most premium devices although some promotions accept damaged devices."],
+  ["Commitment",
+    "36 month installment agreement with monthly bill credits.",
+    "24 to 36 month installment agreement, depending on the offer.",
+    "36 month installment agreement with monthly bill credits."],
+  ["Extra Switching Perks",
+    "Up to $800 in reward cards to help pay off your previous carrier's phone balance + early termination fees (promotions only).",
+    "Select promotions include lower upfront costs+ zero-down financing+ reduced down payments on eligible devices.",
+    "\"Switch & Save\" promotions may help cover eligible device payoff balances."],
+  ["Hidden Costs",
+    "Premium unlimited plan+activation fee+ sales tax on the device+ remaining phone balance if you leave before 36 months.",
+    "Higher cost unlimited plan+ activation fees; taxes+ loss of bill credits if you leave.",
+    "Premium plan costs+ activation fees+ bill credit clawback"],
+  ["Best For",
+    "People who want flagship phones and don't mind a long-term commitment.",
+    "Users looking for flexible promotions and occasional in-trade-in offers.",
+    "Customers who want flagship phones and strong nationwide coverage."],
+];
+
+const POST_FAQ = [
+  "Can I switch to a cheaper plan after getting the phone?",
+  "What if I game the system by switching carriers repeatedly to get free phones?",
+  "Should I buy directly from Apple or Samsung instead of getting a carrier deal?",
+  "What if I move or don't get a good signal after switching?",
+];
+
+const PREPAID_COLS = ["Carrier", "Current Free Phone Offers", "How to Qualify", "Eligible Plans", "Available Free Phones", "Hidden Costs"];
+const PREPAID_ROWS = [
+  ["Total Wireless", "Free Samsung Galaxy S5 phone with qualifying prepaid plan. Discounted iPhone 15 available on select plans.", "Port an eligible phone number+ activate a qualifying multi-plan or other qualifying multi-month prepaid plans.", "Total MAX 5G ($ per month) plan or other 5G plan: purchase a 3 month prepaid plan.", "Samsung Galaxy A-series 5G devices+ Motorola phones+ promotional iPhones (sometimes).", "Activation fee+ taxes+ plan upgrade."],
+  ["Metro by T-Mobile", "Free 5G smartphones when you switch+ Premium devices are occasionally available as heavily discounted prices.", "Switch (port) an eligible phone number+ activate a qualifying unlimited plan+ purchase a qualifying device.", "Qualifying Metro unlimited plans (usually $40-$60/month).", "Samsung Galaxy A series+ Motorola Moto G series+ BOGO+ discount: other budget 5G phones.", "Free plan+ carrier+ activation+ taxes."],
+  ["Cricket Wireless", "Free Samsung Galaxy S5 plus+ Selected iPhones may also qualify during seasonal promotions.", "Bring your existing number+ activate a line+ purchase a qualifying plan+ purchase eligible phone.", "Surprise Unlimited and other qualifying unlimited plans.", "Samsung Galaxy S5 Motorola Moto G Stylus+ other budget Android devices.", "Device activation+ and plan cost+ tax."],
+  ["PureTalk", "Free Samsung Galaxy A06 with qualifying unlimited plans.", "Port another carrier+ activate on eligible plan+ remain in good standing according to promotion terms.", "Eligible unlimited plans starting around $20/month.", "Samsung Galaxy A06 and other promotional Android devices.", "Some promotional+ require prepaid plan+ taxes+ fees."],
+  ["Boost Mobile", "Free 5G smartphone offers+ Samsung Galaxy A15 5G with qualifying prepaid premium+ Additional discounts on iPhone+ Google Pixel+ Motorola.", "Activate an eligible plan or Unlimited or Unlimited Premium plan.", "Unlimited, Unlimited Premium+ other qualifying prepaid plans.", "Samsung Galaxy A16+ Moto+ G series+ discounted Google Pixel and iPhone models.", "Some promo+ require premium+ service+ downgrade higher plan after."],
+  ["Visible", "Doesn't regularly offer free phones+ Instead it focuses on discounted devices+ BYOD promotions+ referral bonuses, and Verizon network access.", "Visible and Visible+ plans.", "Visible and Visible+ plans.", "Occasional discounts on iPhones+ Samsung+ Google+ devices; rather than free phones+ these promotions.", "If your plan is a phone is promotions+ hidden costs+ phone."],
+  ["Consumer Cellular", "Rarely offers free phones. Promotions usually focus on discounts+ financing+ and sales rather than completely free devices.", "Purchase a qualifying phone or bring your own device.", "Any eligible Consumer Cellular plan.", "Purchase+ Samsung+ Google+ devices+ Motorola phones.", "Device+ taxes+ free plan+"],
+];
+
+const PREPAID_FAQ = [
+  "What are the biggest catches with port-in deals?",
+  "Do MVNOs offer free phones?",
+  "What's the easiest way to get a new phone if you're on a tight budget?",
 ];
 
 const FAQS = [
-  {
-    q: 'Are phone-switching deals really free?',
-    a: 'No. The "free" phone is subsidized through monthly bill credits, plan costs, trade-in value, or bundled services. If you leave early or miss a payment, you may lose the remaining credits and owe the balance.',
-  },
-  {
-    q: 'What is the easiest way to get a free phone when switching?',
-    a: 'Prepaid carriers like Cricket and Metro tend to offer the simplest process: port your number, activate a qualifying plan, and receive the free phone immediately or via a rebate. Postpaid carriers require more steps but can offer higher-end devices.',
-  },
-  {
-    q: 'Do I need a trade-in to get a free phone?',
-    a: 'Usually, yes — for flagship devices like iPhone 16 or Galaxy S24. Some prepaid and cable-company mobile brands offer free entry-level phones without a trade-in but require a bundled service or a port-in.',
-  },
-  {
-    q: 'Do these deals affect my credit score?',
-    a: 'Postpaid carriers run a credit check for new lines and installment plans. Prepaid brands generally do not run a hard credit check.',
-  },
-  {
-    q: 'Can I keep my current phone and still get a deal?',
-    a: 'Yes — many carriers offer BYOD (bring your own device) discounts or reduced-plan pricing instead of a free-phone promo. Compare both options before switching.',
-  },
-  {
-    q: 'Are hidden fees common with switching deals?',
-    a: 'Yes. Watch for activation fees, plan change fees, taxes and surcharges, early-termination fees on your old plan, and the cost difference between the qualifying tier and your current plan.',
-  },
-  {
-    q: 'What happens if I cancel before the installment period ends?',
-    a: 'You typically owe the remaining full retail balance on the phone, and any remaining promotional credits are forfeited. Some carriers may also charge reactivation fees if you return.',
-  },
-  {
-    q: 'Do MVNOs like Mint Mobile or US Mobile offer free phones?',
-    a: 'Occasionally — usually as limited-time promos with specific plan and port-in requirements. Their core value is low monthly pricing, not free hardware.',
-  },
+  "How do you switch phones on Metro by T-Mobile for free?",
+  "Can you switch phones online on Metro by T-Mobile for free?",
+  "Which carriers give you a free phone when you switch?",
+  "How do you switch Cricket phones manually for free?",
 ];
 
-export default function WhoOffersFree() {
-  const pageRef = useRef(null);
-  const progressRef = useRef(null);
-  const [openFaq, setOpenFaq] = useState(0);
+const FAQ_ANSWER =
+  "Eligibility, trade-in rules and promotion details change often. Always confirm the current terms on the carrier's official website or at a store before you switch.";
 
-  // Scroll progress bar
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const update = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-      if (progressRef.current) {
-        progressRef.current.style.width = `${pct}%`;
-      }
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    return () => window.removeEventListener('scroll', update);
-  }, []);
-
-  // Enable smooth scrolling while mounted
-  useEffect(() => {
-    const root = document.documentElement;
-    const prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'smooth';
-    return () => {
-      root.style.scrollBehavior = prev;
-    };
-  }, []);
-
-  // Reveal on scroll
-  useEffect(() => {
-    if (typeof window === 'undefined' || !pageRef.current) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('wf-seen');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    pageRef.current
-      .querySelectorAll('.wf-reveal')
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleFaq = (index) => {
-    setOpenFaq((prev) => (prev === index ? -1 : index));
-  };
-
+function Accordion({ items, answers }) {
+  const [open, setOpen] = useState(null);
   return (
-    <div className="wf-page" ref={pageRef}>
-      {/* Progress bar */}
-      <div className="wf-progress" ref={progressRef} aria-hidden="true" />
+    <div className="wof-acc">
+      {items.map((it, i) => {
+        const q = Array.isArray(it) ? it[0] : it;
+        const a = Array.isArray(it) ? it[1] : FAQ_ANSWER;
+        const isOpen = open === i;
+        return (
+          <div key={q} className={`wof-acc__item ${isOpen ? "is-open" : ""}`}>
+            <button
+              type="button"
+              className="wof-acc__btn"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? null : i)}
+            >
+              <span>{q}</span>
+              <span className="wof-acc__icon">{isOpen ? <Minus size={16} /> : <Plus size={16} />}</span>
+            </button>
+            {isOpen && <p className="wof-acc__panel">{a}</p>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
-      <div className="wf-shell">
-        {/* ==================== BREADCRUMB ==================== */}
-        <div className="wf-crumb">
-          Home <span>/</span> Guides <span>/</span> <b>Switching Deals</b>
+export default function FreeOffersFree() {
+  return (
+    <div className="wof">
+
+      <main className="wof-container">
+        <div className="wof-crumbs">
+          <a href="#">Home</a><ChevronRight size={12} /><a href="#">Blog</a><ChevronRight size={12} /><span>Carrier Comparison</span>
         </div>
 
-        {/* ==================== HERO ==================== */}
-        <section className="wf-hero" aria-labelledby="wf-heading">
-          <div className="wf-hero-content">
-            <span className="wf-eyebrow">Carrier comparison · 2026</span>
-            <h1 id="wf-heading">
-              Who offers <em>free phones</em> when you switch carriers?
+        {/* HERO */}
+        <section className="wof-hero">
+          <div className="wof-hero__text">
+            <span className="wof-eyebrow">2026 Carrier Switching Guide</span>
+            <h1>
+              Who Offers <span>Free Phones</span> When You Switch? Complete Carrier Comparison
             </h1>
-            <p className="wf-hero-sub">
-              Compare postpaid and prepaid switching deals, understand the
-              trade-in requirements, and see what “free” actually costs.
+            <p className="wof-hero__meta"><span><Clock3 size={14} /> 8 minute read</span><span><BookOpenCheck size={14} /> Carrier comparison guide</span></p>
+            <p className="wof-hero__lead">
+              Compare postpaid and prepaid carrier phone offers, trade-ins, bill credits,
+              commitments, and hidden costs—all in one guide.
             </p>
-            <div className="wf-meta">
-              <span>📅 Updated February 2026</span>
-              <span>⏱ 9 min read</span>
-              <span>✅ Independent analysis</span>
-            </div>
-            <div className="wf-actions">
-              <a className="wf-primary" href="#wf-carriers">
-                Jump to comparison <span>↓</span>
-              </a>
-              <a className="wf-secondary" href="#wf-hidden-costs">
-                See hidden costs <span>↗</span>
-              </a>
-            </div>
+            <a href="#compare" className="wof-btn">Explore carrier comparisons <ArrowUpRight size={16} /></a>
           </div>
-          <div
-            className="wf-photo"
-            role="img"
-            aria-label="Smartphone switching deal illustration"
-          />
+          <div className="wof-hero__media">
+            <img src={IMG.hero} alt="Flagship smartphones on a pedestal" />
+            <span className="wof-chip wof-chip--top"><ArrowUpRight size={14} /> Compare offers</span>
+            <span className="wof-chip wof-chip--bottom"><ShieldCheck size={14} /> Understand the fine print</span>
+          </div>
         </section>
+
+        <div className="wof-strip">
+          {STRIP.map(([Icon, t]) => (
+            <div key={t}><span className="wof-strip__ic"><Icon size={16} strokeWidth={1.9} /></span>{t}</div>
+          ))}
+        </div>
+
+        {/* INTRO */}
+        <section className="wof-intro">
+          <p>There are several carriers that offer free phones when you switch but the best deal depends on how you plan to use your service. Major postpaid carriers like AT&amp;T, T-Mobile and Verizon usually provide the latest iPhones and Samsung Galaxy devices. But you have to pay monthly bill credits, subscribe to an unlimited plan, require a trade-in or new line.</p>
+          <p>In comparison, the prepaid carriers such as Cricket Wireless, Metro by T-Mobile and Total Wireless offer free mid-range phones. But you have to port your number and activate an eligible prepaid plan without requiring a trade-in.</p>
+          <p>So one thing is clear so far that carrier deals are not exactly free and have hidden costs. They may help you save hundreds of dollars but they aren't always as simple as they seem. Some promotions require you to stay with the carrier for up to 36 months. While others may include activation fees or conditions to cancel your discount if you switch plans too soon.</p>
+          <p>But is switching, porting or upgrading risky? Obviously not if you know what it's gonna cost and which carrier deals are actually worth it. So that's why we have compiled this guide to compare the available free phone deals and promotions and hidden requirements.</p>
+          <p>This is not another generic guide but we have actually researched carriers and gathered people's experiences from forums. We will also answer the questions you may have so relax and read to avoid regrets.</p>
+        </section>
+
+        {/* BODY WITH TOC */}
+        <div className="wof-layout">
+          <aside className="wof-toc">
+            <div className="wof-toc__box">
+              <strong>On this page</strong>
+              <ul>
+                {TOC.map((t, i) => (
+                  <li key={t} className={i === 0 ? "is-active" : ""}><a href="#">{t}</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          <div className="wof-content">
+            {/* 01 */}
+            <section className="wof-sec">
+              <span className="wof-eyebrow">01 / The real cost</span>
+              <h2>Why Do Carriers Offer Free Phones?</h2>
+              <p><a href="#">Free phone promotions are marketing tactics to attract new customers and encourage them to stay with the carrier.</a> In return carriers earn revenue from monthly plans, bill credit agreements on premium plan subscriptions.</p>
+              <p>That's why the best deal isn't always the phone with the highest advertisement. Instead compare the total cost of ownership before getting it like your</p>
+              <div className="wof-cards3">
+                {WHY_CARDS.map(([Icon, t]) => (
+                  <div key={t} className="wof-card"><span className="wof-card__ic"><Icon size={22} strokeWidth={1.75} /></span><p>{t}</p></div>
+                ))}
+              </div>
+            </section>
+
+            {/* 02 */}
+            <section className="wof-sec">
+              <span className="wof-eyebrow">02 / How it works</span>
+              <h2>How Do Free Phone Deals Work When You Switch?</h2>
+              <p>Free phone promotions aren't the same across all carriers. Some providers offer the latest discount on a long term bill credits. While others give you an instant discount on a budget phone when you switch. The requirements also vary depending on postpaid or prepaid carriers.</p>
+              <p>Before comparing offers here's how these promotions may require:</p>
+              <div className="wof-cards5">
+                {HOW_CARDS.map(([Icon, t]) => (
+                  <div key={t} className="wof-card wof-card--sm"><span className="wof-card__ic"><Icon size={20} strokeWidth={1.75} /></span><p>{t}</p></div>
+                ))}
+              </div>
+              <Accordion items={HOW_FAQ} />
+            </section>
+          </div>
+        </div>
+      </main>
+
+      {/* 03 DARK COMPARISON */}
+      <section className="wof-container wof-dark" id="compare">
+        <span className="wof-eyebrow wof-eyebrow--light">03 / In-depth comparison</span>
+        <h2 style={{ color: "#ffffff" }}>3 Major Postpaid Carriers Offering Free Phones</h2>
+        <p>The three major postpaid carriers all advertise free phone deals but the requirements vary. They are among a few free phone offers now but you have to meet specific eligibility requirements.</p>
+        <p>We have shared everything from offers to hidden costs and actual commitments in detail below.</p>
+      </section>
+
+      <div className="wof-container wof-tablewrap">
+        <div className="wof-scroll">
+          <table className="wof-table">
+            <thead>
+              <tr>{POSTPAID_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {POSTPAID_ROWS.map((r) => (
+                <tr key={r[0]}>
+                  {r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="wof-note">Offer information reflects the published article and may change. Check carrier terms before applying.</p>
       </div>
 
-      {/* ==================== QUICK ANSWER ==================== */}
-      <section className="wf-section">
-        <div className="wf-shell">
-          <div className="wf-quick wf-reveal">
-            <h3>The short answer</h3>
-            <p>
-              <strong>Verizon, AT&amp;T, and T-Mobile</strong> offer the largest
-              free-phone promotions, but they usually require an eligible
-              trade-in, a premium unlimited plan, and a 24–36 month commitment.
-              Cable-based carriers like{' '}
-              <strong>Spectrum Mobile and Xfinity Mobile</strong> offer free
-              entry-level phones when you bundle internet. Prepaid brands like{' '}
-              <strong>Cricket and Metro</strong> offer the fastest-to-claim
-              deals, typically requiring a number port-in.
-            </p>
-            <p>
-              <strong>Nothing is truly “free.”</strong> Every offer is
-              subsidized by monthly bill credits, a higher plan cost, a trade-in
-              device, or a bundled service. Read the fine print for the
-              installment period and early-payoff penalties before you commit.
-            </p>
-          </div>
+      <div className="wof-container wof-narrow">
+        <div className="wof-box">
+          <h3>Questions about postpaid switching</h3>
+          <Accordion items={POST_FAQ} />
         </div>
-      </section>
+      </div>
 
-      {/* ==================== CARRIER GRID ==================== */}
-      <section className="wf-section" id="wf-carriers">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">01 / Who offers free phones</span>
-            <h2 className="wf-h2">Major carriers with active switching deals</h2>
-            <p>
-              Each carrier has its own trade-in rules, plan tiers, and
-              installment periods. Confirm current availability on the carrier
-              website before you switch.
-            </p>
-          </div>
-
-          <div className="wf-carrier-grid">
-            {CARRIERS.map((c) => (
-              <article key={c.id} className="wf-carrier wf-reveal" data-c={c.id}>
-                <div className="wf-carrier-logo">{c.name.charAt(0)}</div>
-                <div className="wf-carrier-name">{c.name}</div>
-                <div className="wf-carrier-type">{c.type}</div>
-                <p className="wf-carrier-deal">{c.deal}</p>
-                <ul>
-                  {c.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                <a href="#">View deal details →</a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== COMPARISON TABLE ==================== */}
-      <section className="wf-section wf-alt" id="wf-table">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">02 / Side-by-side</span>
-            <h2 className="wf-h2">Free-phone offers at a glance</h2>
-            <p>
-              A quick overview of the structure of each carrier&apos;s
-              free-phone offer. Details change frequently — always verify with
-              the carrier.
-            </p>
-          </div>
-
-          <div className="wf-table-wrap wf-reveal">
-            <table className="wf-table">
-              <thead>
-                <tr>
-                  <th>Carrier</th>
-                  <th>Type</th>
-                  <th>Free phone?</th>
-                  <th>Max value</th>
-                  <th>Credit type</th>
-                  <th>Key requirement</th>
+      {/* 04 PREPAID */}
+      <section className="wof-container wof-narrow wof-sec" id="prepaid">
+        <span className="wof-eyebrow">04 / Prepaid options</span>
+        <h2>Comparing Prepaid Carriers Offering Free Phones</h2>
+        <p>The prepaid providers usually don't require a 24 or 36 month agreement. Instead most promotions require you to switch your number, activate an eligible prepaid plan and sometimes prepay for several months of service. The phones are generally entry level or mid range models rather than premium flagships.</p>
+        <p>Here are prepaid carriers with their current free phone offers and plans in 2026:</p>
+        <div className="wof-scroll">
+          <table className="wof-table wof-table--prepaid">
+            <thead>
+              <tr>{PREPAID_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {PREPAID_ROWS.map((r) => (
+                <tr key={r[0]}>
+                  {r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}
                 </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row[0]}>
-                    <td>{row[0]}</td>
-                    <td>{row[1]}</td>
-                    <td className={row[2] === 'Yes' ? 'wf-yes' : 'wf-no'}>
-                      {row[2]}
-                    </td>
-                    <td>{row[3]}</td>
-                    <td>{row[4]}</td>
-                    <td>{row[5]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="wof-valuebox">
+        <h3>Which Prepaid Carrier Offers the Best Value?</h3>
+        <p>If your priority is getting a free phone then Cricket Wireless, Metro by T-Mobile, Total Wireless and Boost Mobile are best. They frequently provide free Samsung Galaxy or Motorola smartphones.</p>
+        <p>However, if your goal is saving money every month then providers like Visible and Consumer Cellular may offer better value. However, their lower monthly plan costs can outweigh the value of a free device over time.</p>
+
+        <h3>Which Carrier Has The Best Port-In Deals Right Now?</h3>
+        <p>Cricket Wireless and Total Wireless currently offer some of the best prepaid port-in deals. They often provide free Samsung Galaxy or Motorola phones with fewer commitments than the major postpaid carriers. However, you still need to activate an eligible prepaid plan and these deals can change over time so stay updated.</p>
+        <Accordion items={PREPAID_FAQ} />
         </div>
       </section>
 
-      {/* ==================== REQUIREMENTS ==================== */}
-      <section className="wf-section">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">03 / What you need to qualify</span>
-            <h2 className="wf-h2">Requirements most carriers share</h2>
-            <p>
-              Free-phone promos are almost never unconditional. These are the
-              six most common requirements you&apos;ll see across carriers.
-            </p>
-          </div>
-          <div className="wf-requirements">
-            {REQUIREMENTS.map((r) => (
-              <div key={r.title} className="wf-req wf-reveal">
-                <div className="wf-req-icon">{r.icon}</div>
-                <div>
-                  <strong>{r.title}</strong>
-                  <p>{r.desc}</p>
-                </div>
-              </div>
+      {/* 05 CONCLUSION */}
+      <section className="wof-container wof-narrow">
+        <div className="wof-concl">
+          <span className="wof-eyebrow">05 / Final thoughts</span>
+          <h2>Conclusion</h2>
+          <p>Switching carriers can be a smart way to get a new phone without paying its full retail price. But not every "free phone" deal offers the same value. Major postpaid carriers like AT&amp;T, T-Mobile and Verizon often provide the latest flagship devices with hidden costs.</p>
+          <p>Prepaid providers offer free or discounted budget phones with short commitments. However, they both differ in the type and condition of the phone. To compare the required plan, trade-in rules, contract length, activation fees and any carrier lock before making a decision.</p>
+          <a href="#" className="wof-top"><ArrowUp size={14} /> Back to top</a>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="wof-container wof-narrow wof-faq">
+        <span className="wof-eyebrow wof-eyebrow--center">— Quick answers</span>
+        <h2 className="wof-center">Frequently Asked Questions</h2>
+        <p className="wof-center wof-muted">Helpful details to consider before switching carriers.</p>
+        <Accordion items={FAQS} />
+      </section>
+
+      {/* COMMENTS */}
+      <section className="wof-container wof-comments">
+        <aside className="wof-share">
+          <span className="wof-eyebrow">Share this article</span>
+          <h4>Share Now</h4>
+          <p>Help someone compare their switching options.</p>
+          <div className="wof-share__btns">
+            {[[Share2, "Share"], [Link2, "Copy link"], [Mail, "Email"], [MessageCircle, "Message"]].map(([Icon, l]) => (
+              <button key={l} type="button" aria-label={l}><Icon size={15} /></button>
             ))}
           </div>
-        </div>
+        </aside>
+        <form className="wof-form" onSubmit={(e) => e.preventDefault()}>
+          <span className="wof-eyebrow">Join the conversation</span>
+          <h3>Leave a Comment</h3>
+          <p className="wof-muted">Your email address will not be published. Required fields are marked *</p>
+          <label>Comment *
+            <textarea rows={5} placeholder="Write your comment..." />
+          </label>
+          <div className="wof-form__row">
+            <label>Name *<input type="text" placeholder="Your name" /></label>
+            <label>Email *<input type="email" placeholder="you@example.com" /></label>
+            <label>Website<input type="url" placeholder="https://" /></label>
+          </div>
+          <label className="wof-check"><input type="checkbox" /> Save my name, email, and website in this browser for the next time I comment.</label>
+          <button type="submit" className="wof-btn">Submit Comment <Send size={15} /></button>
+        </form>
       </section>
 
-      {/* ==================== HIDDEN COSTS ==================== */}
-      <section className="wf-section wf-alt" id="wf-hidden-costs">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">04 / What “free” really costs</span>
-            <h2 className="wf-h2">Hidden costs to watch for</h2>
-          </div>
-          <div className="wf-callout wf-reveal">
-            <h4>⚠️ The “free” phone isn&apos;t free</h4>
-            <p>
-              Most “free phone” offers work by charging you the full retail
-              price of the phone over 24–36 monthly installments, then crediting
-              that same amount back to your bill each month. If you leave early,
-              downgrade your plan, or miss a payment, you may lose the remaining
-              credits and owe the balance.
-            </p>
-          </div>
-          <div className="wf-requirements">
-            {HIDDEN_COSTS.map((item) => (
-              <div key={item.title} className="wf-req wf-reveal">
-                <div className="wf-req-icon">{item.icon}</div>
-                <div>
-                  <strong>{item.title}</strong>
-                  <p>{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== POSTPAID VS PREPAID ==================== */}
-      <section className="wf-section">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">05 / Postpaid vs. prepaid</span>
-            <h2 className="wf-h2">
-              Which switching model fits your situation?
-            </h2>
-            <p>
-              Postpaid deals are usually better for flagship phones; prepaid
-              deals are simpler and better for budget devices.
-            </p>
-          </div>
-          <div className="wf-vs">
-            <div className="wf-vs-col wf-postpaid wf-reveal">
-              <h3>Postpaid free-phone deals</h3>
-              <ul>
-                {POSTPAID.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="wf-vs-badge">VS</div>
-            <div className="wf-vs-col wf-prepaid wf-reveal">
-              <h3>Prepaid free-phone deals</h3>
-              <ul>
-                {PREPAID.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== FAQ ==================== */}
-      <section className="wf-section wf-alt">
-        <div className="wf-shell">
-          <div className="wf-sec-head wf-reveal">
-            <span className="wf-eyebrow">06 / Common questions</span>
-            <h2 className="wf-h2">Switching-deal questions, answered</h2>
-          </div>
-          <div className="wf-faq">
-            {FAQS.map((faq, i) => (
-              <details
-                key={faq.q}
-                open={openFaq === i}
-                onToggle={(e) => {
-                  const isOpen = e.currentTarget.open;
-                  if (isOpen && openFaq !== i) setOpenFaq(i);
-                }}
-                className="wf-reveal"
-              >
-                <summary>
-                  <span>{faq.q}</span>
-                </summary>
-                <p>{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== CTA ==================== */}
-      <section className="wf-section">
-        <div className="wf-shell">
-          <div className="wf-cta wf-reveal">
-            <h2>Before you switch, verify the offer directly</h2>
-            <p>
-              Carrier deals change weekly. Use the carrier&apos;s official
-              website or store to confirm eligibility, trade-in values, and
-              current plan pricing before you commit.
-            </p>
-            <a className="wf-primary" href="#wf-carriers">
-              Back to comparison <span>↑</span>
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
