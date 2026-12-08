@@ -151,8 +151,8 @@ export default function About() {
                 wireless options—so the next step feels clearer.
               </p>
               <div className="fpa-hero-v2-actions">
-                <a className="fpa-hero-v2-mainbtn" href="#who">Explore our story <span aria-hidden="true">↗</span></a>
-                <a className="fpa-hero-v2-textbtn" href="#research">How we research <span aria-hidden="true">↗</span></a>
+                <a className="fpa-hero-v2-mainbtn" href="/about">Explore our story <span aria-hidden="true">↗</span></a>
+                <a className="fpa-hero-v2-textbtn" href="/Document">How we research <span aria-hidden="true">↗</span></a>
               </div>
               <div className="fpa-hero-v2-caveat">
                 <span className="fpa-hero-v2-check">✓</span>
@@ -540,8 +540,8 @@ export default function About() {
               <p>Explore guides or get in touch with the FreePhoneWirelessZone team.</p>
             </div>
             <div className="fpa-end-actions">
-              <a className="fpa-btn fpa-primary" href="https://freephonewirelesszone.com/">Check Eligibility ↗</a>
-              <a className="fpa-btn fpa-ghost" href="https://freephonewirelesszone.com/contact-us/">Contact Us ↗</a>
+              <a className="fpa-btn fpa-primary" href="/check-eligibility">Check Eligibility ↗</a>
+              <a className="fpa-btn fpa-ghost" href="/">Contact Us ↗</a>
             </div>
           </div>
         </section>

@@ -33,7 +33,7 @@ export default function Navbar() {
                                         <a href="/free-google-pixel-phone">Free Google Pixel</a>
                                                                                 <a href="/who-offers-free">Who Offers Free</a>
 
-          <a href="#footer">Contact Us</a>
+          <a href="/#footer">Contact Us</a>
         </nav>
 
         <div className="nav-right">
@@ -54,13 +54,13 @@ export default function Navbar() {
       </div>
 
       <nav id="mobile-nav" className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}>
-        <a href="#top" onClick={closeMobile}>Home</a>
-        <a href="#meaning" onClick={closeMobile}>About Us</a>
-        <a href="#models" onClick={closeMobile}>Phone</a>
-        <a href="#faq" onClick={closeMobile}>Blog</a>
-        <a href="#footer" onClick={closeMobile}>Contact Us</a>
+        <a href="/" onClick={closeMobile}>Home</a>
+        <a href="/about" onClick={closeMobile}>About Us</a>
+        <a href="/free-google-pixel-phone" onClick={closeMobile}>Phone</a>
+        <a href="/recommended-improved-article" onClick={closeMobile}>Blog</a>
+        <a href="/#footer" onClick={closeMobile}>Contact Us</a>
         <a
-          href="#eligibility"
+          href="/check-eligibility"
           onClick={closeMobile}
           style={{ color: '#2467e8', fontWeight: 800 }}
         >

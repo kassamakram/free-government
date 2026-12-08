@@ -437,7 +437,7 @@ export default function CheckEligibility() {
                   household income may meet the rules—then learn what to do next.
                 </p>
                 <div className="cel-elig-actions">
-                  <a className="cel-elig-primary" href="#cel-checker">Start My Free Check <span>↗</span></a>
+                  <a className="cel-elig-primary" href="/how-to-apply">Start My Free Check <span>↗</span></a>
                   <a className="cel-elig-secondary" href="#cel-income">View 2026 Income Limits <span>↗</span></a>
                 </div>
                 <div className="cel-elig-trust">
@@ -560,7 +560,7 @@ export default function CheckEligibility() {
                   If you or an eligible household member participates in SNAP, Medicaid, SSI, federal public housing
                   assistance, or Veterans/Survivors Pension, you may qualify.
                 </p>
-                <a href="#cel-checker" onClick={() => jumpToStep(1)}>Check qualifying programs →</a>
+                <a href="/recommended-improved-article" onClick={() => jumpToStep(1)}>Check qualifying programs →</a>
               </article>
               <article className="cel-route">
                 <span className="cel-num">02</span>
@@ -570,7 +570,7 @@ export default function CheckEligibility() {
                   Your household income may qualify if it is at or below 135% of the applicable Federal Poverty
                   Guidelines. Alaska and Hawaii have different limits.
                 </p>
-                <a href="#cel-income">Check income guidelines →</a>
+                <a href="/recommended-improved-article">Check income guidelines →</a>
               </article>
             </div>
           </div>
@@ -629,13 +629,13 @@ export default function CheckEligibility() {
                         is not guaranteed.
                       </p>
                       <div className="cel-result-links">
-                        <a className="cel-btn" href="https://www.lifelinesupport.org/" target="_blank" rel="noopener noreferrer">
+                        <a className="cel-btn" href="/recommended-improved-article" target="_blank" rel="noopener noreferrer">
                           Official Lifeline site ↗
                         </a>
-                        <a className="cel-btn cel-light" href="https://cnm.universalservice.org/" target="_blank" rel="noopener noreferrer">
+                        <a className="cel-btn cel-light" href="/how-to-apply" target="_blank" rel="noopener noreferrer">
                           Find a provider ↗
                         </a>
-                        <a className="cel-btn cel-outline" href="#cel-documents">Prepare documents ↓</a>
+                        <a className="cel-btn cel-outline" href="/document">Prepare documents ↓</a>
                       </div>
                     </div>
                     <div className="cel-wizard-bottom">
@@ -808,7 +808,7 @@ export default function CheckEligibility() {
                       )} ${calcResult.within ? 'below or equal to' : 'above'} the threshold. This is not official eligibility verification.`}
                 </p>
                 <a
-                  href="https://www.usac.org/lifeline/consumer-eligibility/"
+                  href="/recommended-improved-article"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cel-btn cel-light"
@@ -847,7 +847,7 @@ export default function CheckEligibility() {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: '#1765df', textDecoration: 'underline' }}
-                href="https://www.usac.org/lifeline/consumer-eligibility/"
+                href="/recommended-improved-article"
               >
                 USAC Lifeline consumer eligibility, 2026
               </a>
@@ -868,7 +868,7 @@ export default function CheckEligibility() {
               </p>
               <a
                 className="cel-btn cel-dark"
-                href="https://www.lifelinesupport.org/supporting-documents/"
+                href="/document"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1010,19 +1010,19 @@ export default function CheckEligibility() {
                 <b>01 ↗</b>
                 <h3>Tribal lands</h3>
                 <p>Special Tribal qualifying programs and enhanced Lifeline assistance may apply.</p>
-                <a href="https://www.usac.org/lifeline/consumer-eligibility/" target="_blank" rel="noopener noreferrer" className="cel-blue">Explore Tribal eligibility →</a>
+                <a href="/recommended-improved-article" target="_blank" rel="noopener noreferrer" className="cel-blue">Explore Tribal eligibility →</a>
               </article>
               <article>
                 <b>02 ↗</b>
                 <h3>Survivor support</h3>
                 <p>Some eligible survivors may qualify for temporary emergency Lifeline support under the Safe Connections Act.</p>
-                <a href="https://www.usac.org/lifeline/consumer-eligibility/" target="_blank" rel="noopener noreferrer" className="cel-blue">Learn about special eligibility →</a>
+                <a href="/recommended-improved-article" target="_blank" rel="noopener noreferrer" className="cel-blue">Learn about special eligibility →</a>
               </article>
               <article>
                 <b>03 ↗</b>
                 <h3>Shared address</h3>
                 <p>People living at the same address may be separate economic households under Lifeline rules.</p>
-                <a href="https://www.lifelinesupport.org/" target="_blank" rel="noopener noreferrer" className="cel-blue">Understand household rules →</a>
+                <a href="/recommended-improved-article" target="_blank" rel="noopener noreferrer" className="cel-blue">Understand household rules →</a>
               </article>
             </div>
           </div>

@@ -22,10 +22,10 @@ export default function Hero() {
           </p>
 
           <div className="hero-cta-group">
-            <a className="btn btn-hero-primary" href="#eligibility">
+            <a className="btn btn-hero-primary" href="/check-eligibility">
               Check Eligibility Right Away →
             </a>
-            <a className="btn btn-hero-secondary" href="#providers">
+            <a className="btn btn-hero-secondary" href="/document">
               Explore Trusted Providers
             </a>
           </div>

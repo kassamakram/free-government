@@ -502,6 +502,7 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  margin-top: 10px;
 }
 .px-provider-more {
   display: none;

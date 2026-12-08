@@ -762,7 +762,7 @@ export default function CookiePolicy() {
                 {emailBtnText}
               </button>
               <p className="fcp-small fcp-muted">
-                <a href="/contact-us/">Or visit our Contact Us page ↗</a>
+                <a href="mailto:info@freephonewirelesszone.com">Or contact us by email ↗</a>
               </p>
             </div>
           </div>

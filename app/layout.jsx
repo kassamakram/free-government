@@ -1,4 +1,5 @@
 import './globals.css';
+import InternalLinkBehavior from '../components/InternalLinkBehavior';
 
 export const metadata = {
   title: 'FreePhoneWirelessZone — Free Government Phone 2026 Lifeline Eligibility & Application',
@@ -23,7 +24,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <InternalLinkBehavior />
+        {children}
+      </body>
     </html>
   );
 }

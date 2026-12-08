@@ -55,7 +55,7 @@ export default function EligibilitySection() {
             You will be considered eligible if the annual gross income of your house matches or below 135% as per the{' '}
             <a
               className="link"
-              href="https://aspe.hhs.gov/"
+              // href="https://aspe.hhs.gov/"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -64,7 +64,7 @@ export default function EligibilitySection() {
             . (Source:{' '}
             <a
               className="link"
-              href="https://www.lifelinesupport.org/"
+              // href="https://www.lifelinesupport.org/"
               target="_blank"
               rel="noopener noreferrer"
             >

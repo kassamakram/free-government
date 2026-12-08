@@ -514,7 +514,7 @@ export default function Disclaimer() {
                       information, or would like to suggest a correction. We
                       welcome constructive feedback that helps us improve.
                     </p>
-                    <a className="dwz-button" href="/contact-us/">
+                    <a className="dwz-button" href="/#footer">
                       Visit Contact Us ↗
                     </a>
                   </div>
@@ -557,7 +557,7 @@ export default function Disclaimer() {
                   reach our team.
                 </p>
               </div>
-              <a href="/contact-us/" className="dwz-button dwz-button-ghost">
+              <a href="mailto:info@freephonewirelesszone.com" className="dwz-button dwz-button-ghost">
                 Contact our team ↗
               </a>
             </div>

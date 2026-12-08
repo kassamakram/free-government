@@ -148,11 +148,11 @@ function Accordion({ items, answers }) {
 
 export default function FreeOffersFree() {
   return (
-    <div className="wof">
+    <div className="wof" id="top">
 
       <main className="wof-container">
         <div className="wof-crumbs">
-          <a href="#">Home</a><ChevronRight size={12} /><a href="#">Blog</a><ChevronRight size={12} /><span>Carrier Comparison</span>
+          <a href="/">Home</a><ChevronRight size={12} /><a href="/recommended-improved-article">Blog</a><ChevronRight size={12} /><span>Carrier Comparison</span>
         </div>
 
         {/* HERO */}
@@ -167,7 +167,7 @@ export default function FreeOffersFree() {
               Compare postpaid and prepaid carrier phone offers, trade-ins, bill credits,
               commitments, and hidden costs—all in one guide.
             </p>
-            <a href="#compare" className="wof-btn">Explore carrier comparisons <ArrowUpRight size={16} /></a>
+            <a href="/free-google-pixel-phone" className="wof-btn">Explore carrier comparisons <ArrowUpRight size={16} /></a>
           </div>
           <div className="wof-hero__media">
             <img src={IMG.hero} alt="Flagship smartphones on a pedestal" />
@@ -198,7 +198,7 @@ export default function FreeOffersFree() {
               <strong>On this page</strong>
               <ul>
                 {TOC.map((t, i) => (
-                  <li key={t} className={i === 0 ? "is-active" : ""}><a href="#">{t}</a></li>
+                  <li key={t} className={i === 0 ? "is-active" : ""}><a href={`#${["why-carriers", "how-switching", "compare", "prepaid", "prepaid", "prepaid", "conclusion", "faqs"][i]}`}>{t}</a></li>
                 ))}
               </ul>
             </div>
@@ -206,10 +206,10 @@ export default function FreeOffersFree() {
 
           <div className="wof-content">
             {/* 01 */}
-            <section className="wof-sec">
+            <section className="wof-sec" id="why-carriers">
               <span className="wof-eyebrow">01 / The real cost</span>
               <h2>Why Do Carriers Offer Free Phones?</h2>
-              <p><a href="#">Free phone promotions are marketing tactics to attract new customers and encourage them to stay with the carrier.</a> In return carriers earn revenue from monthly plans, bill credit agreements on premium plan subscriptions.</p>
+              <p>Free phone promotions are marketing tactics to attract new customers and encourage them to stay with the carrier. In return carriers earn revenue from monthly plans, bill credit agreements on premium plan subscriptions.</p>
               <p>That's why the best deal isn't always the phone with the highest advertisement. Instead compare the total cost of ownership before getting it like your</p>
               <div className="wof-cards3">
                 {WHY_CARDS.map(([Icon, t]) => (
@@ -219,7 +219,7 @@ export default function FreeOffersFree() {
             </section>
 
             {/* 02 */}
-            <section className="wof-sec">
+            <section className="wof-sec" id="how-switching">
               <span className="wof-eyebrow">02 / How it works</span>
               <h2>How Do Free Phone Deals Work When You Switch?</h2>
               <p>Free phone promotions aren't the same across all carriers. Some providers offer the latest discount on a long term bill credits. While others give you an instant discount on a budget phone when you switch. The requirements also vary depending on postpaid or prepaid carriers.</p>
@@ -301,18 +301,18 @@ export default function FreeOffersFree() {
       </section>
 
       {/* 05 CONCLUSION */}
-      <section className="wof-container wof-narrow">
+      <section className="wof-container wof-narrow" id="conclusion">
         <div className="wof-concl">
           <span className="wof-eyebrow">05 / Final thoughts</span>
           <h2>Conclusion</h2>
           <p>Switching carriers can be a smart way to get a new phone without paying its full retail price. But not every "free phone" deal offers the same value. Major postpaid carriers like AT&amp;T, T-Mobile and Verizon often provide the latest flagship devices with hidden costs.</p>
           <p>Prepaid providers offer free or discounted budget phones with short commitments. However, they both differ in the type and condition of the phone. To compare the required plan, trade-in rules, contract length, activation fees and any carrier lock before making a decision.</p>
-          <a href="#" className="wof-top"><ArrowUp size={14} /> Back to top</a>
+          <a href="#top" className="wof-top"><ArrowUp size={14} /> Back to top</a>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="wof-container wof-narrow wof-faq">
+      <section className="wof-container wof-narrow wof-faq" id="faqs">
         <span className="wof-eyebrow wof-eyebrow--center">— Quick answers</span>
         <h2 className="wof-center">Frequently Asked Questions</h2>
         <p className="wof-center wof-muted">Helpful details to consider before switching carriers.</p>

@@ -13,25 +13,25 @@ const JOURNEY_STEPS = [
   {
     title: 'Prepare supporting documents',
     desc: 'Have identity, address, benefit participation or income records ready if verification is requested.',
-    url: '/documents-required/',
+    url: '/document',
     cta: 'Document guide',
   },
   {
     title: 'Explore nearby providers',
     desc: 'Compare Lifeline companies serving your ZIP code, network coverage, plan allowances and device terms.',
-    url: '/government-cell-phone-lifeline-eligibility-best-providers-how-to-apply/',
+    url: '/how-to-apply',
     cta: 'Compare providers',
   },
   {
     title: 'Apply through an official channel',
     desc: 'Use the Lifeline consumer application, official paper form, or an approved provider process.',
-    url: 'https://www.lifelinesupport.org/how-to-apply/',
+    url: '',
     cta: 'Official application',
   },
   {
     title: 'Review your decision and enroll',
     desc: 'Respond to requests for more information. Once eligible, contact a participating provider to enroll.',
-    url: 'https://www.lifelinesupport.org/get-help/',
+    url: '',
     cta: 'Application help',
   },
 ];
@@ -112,7 +112,7 @@ export default function FreeGovernmentPhone() {
               <a className="fg-btn" href="/check-eligibility/">
                 Check Your Eligibility ↗
               </a>
-              <a className="fg-btn fg-secondary" href="/documents-required/">
+              <a className="fg-btn fg-secondary" href="/document">
                 View Required Documents ↓
               </a>
             </div>
@@ -215,7 +215,7 @@ export default function FreeGovernmentPhone() {
                 Use the official Lifeline portal. Follow the instructions and provide additional
                 documentation only when requested.
               </p>
-              <a href="https://www.lifelinesupport.org/how-to-apply/" target="_blank" rel="noopener noreferrer">
+              <a target="_blank" rel="noopener noreferrer">
                 Visit the official portal ↗
               </a>
             </article>
@@ -226,7 +226,7 @@ export default function FreeGovernmentPhone() {
                 Complete the official paper application and mail it to the address shown on the
                 form, with documents if required.
               </p>
-              <a href="https://www.usac.org/lifeline/rules-and-requirements/forms/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Get official forms ↗
               </a>
             </article>
@@ -237,7 +237,7 @@ export default function FreeGovernmentPhone() {
                 A participating Lifeline company may help you through an authorized application
                 process.
               </p>
-              <a href="https://www.usac.org/lifeline/national-verifier/how-to-use-nv/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Learn how it works ↗
               </a>
             </article>
@@ -359,7 +359,7 @@ export default function FreeGovernmentPhone() {
             </article>
           </div>
           <div style={{ marginTop: '26px' }}>
-            <a href="/documents-required/" className="fg-btn">
+            <a href="/document" className="fg-btn">
               View Complete Document Guide ↗
             </a>{' '}
             <span style={{ color: '#7e91ad', fontSize: '12px', marginLeft: '12px' }}>
@@ -394,7 +394,7 @@ export default function FreeGovernmentPhone() {
               <span className="fg-chip">Review device fees</span>
             </div>
             <a
-              href="https://cnm.universalservice.org/"
+              href="/recommended-improved-article"
               target="_blank"
               rel="noopener noreferrer"
               className="fg-btn fg-dark"
@@ -420,7 +420,7 @@ export default function FreeGovernmentPhone() {
                   <strong>Assurance Wireless</strong>
                   <small>Review eligibility, plans and devices</small>
                 </div>
-                <a href="https://freephonewirelesszone.com/assurance-wireless-phone-eligibility-lifeline-benefits/">
+                <a href="/recommended-improved-article">
                   View guide ↗
                 </a>
               </div>
@@ -429,7 +429,7 @@ export default function FreeGovernmentPhone() {
                   <strong>Life Wireless</strong>
                   <small>Plans, BYOD and activation</small>
                 </div>
-                <a href="https://freephonewirelesszone.com/life-wireless-free-phone-eligibility-plans-byod-activation-customer-support/">
+                <a href="/recommended-improved-article">
                   View guide ↗
                 </a>
               </div>
@@ -438,7 +438,7 @@ export default function FreeGovernmentPhone() {
                   <strong>Compare providers</strong>
                   <small>Assurance Wireless vs. Life Wireless</small>
                 </div>
-                <a href="https://freephonewirelesszone.com/assurance-wireless-vs-life-wireless-which-government-phone-provider-is-better/">
+                <a href="/recommended-improved-article">
                   Compare ↗
                 </a>
               </div>
@@ -460,7 +460,7 @@ export default function FreeGovernmentPhone() {
               verification, and processing time can vary.
             </p>
             <a
-              href="https://www.lifelinesupport.org/get-help/"
+              href="/recommended-improved-article"
               target="_blank"
               rel="noopener noreferrer"
               className="fg-btn fg-secondary"
@@ -556,7 +556,7 @@ export default function FreeGovernmentPhone() {
               className="fg-btn fg-secondary"
               target="_blank"
               rel="noopener noreferrer"
-              href="https://www.lifelinesupport.org/"
+              href="/recommended-improved-article"
             >
               View Lifeline account guidance ↗
             </a>

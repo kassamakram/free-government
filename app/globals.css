@@ -32,6 +32,14 @@ html {
   scroll-padding-top: 86px;
 }
 
+[id] {
+  scroll-margin-top: 86px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 body {
   margin: 0;
   background: #ffffff;

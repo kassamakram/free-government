@@ -238,7 +238,7 @@ export default function FreeGooglePixelPhone() {
       <main className="px-container">
         {/* Breadcrumbs */}
         <div className="px-breadcrumbs">
-          <a href="https://freephonewirelesszone.com/">Home</a>
+          <a href="/">Home</a>
           <span>›</span>
           <span>Blog</span>
           <span>›</span>
@@ -283,7 +283,7 @@ export default function FreeGooglePixelPhone() {
               <span>◈ Government phone guide</span>
             </div>
             <div className="px-hero-cta">
-              <a className="px-btn" href="#eligibility">
+              <a className="px-btn" href="/check-eligibility">
                 Explore eligibility ↗
               </a>
               <a className="px-btn px-btn-outline" href="#providers">
@@ -334,7 +334,7 @@ export default function FreeGooglePixelPhone() {
 <h3 style={{ color: '#ffffff' }}>
   Know your options before applying.
 </h3>              <p>Compare possible Lifeline devices with carrier promotions.</p>
-              <a href="#carriers">View comparison ↗</a>
+              <a href="/who-offers-free">View comparison ↗</a>
             </div>
           </aside>
 

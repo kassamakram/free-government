@@ -61,7 +61,7 @@ export default function ProvidersSection() {
       </div>
 
       <div className="wrap" style={{ marginTop: '36px' }}>
-        <a className="btn btn-blue" href="#steps" style={{ width: '100%', maxWidth: '580px' }}>
+        <a className="btn btn-blue" href="/how-to-apply" style={{ width: '100%', maxWidth: '580px' }}>
           Get Help to Apply for a Free Government Phone Right Away!
         </a>
       </div>

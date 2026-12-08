@@ -8,28 +8,28 @@ const OPTIONS = [
     icon: '◈',
     title: 'Wireless provider promotions',
     text: 'Some providers advertise tablet offers tied to qualifying service plans, a new line or financing. These offers are commercial promotions, not federally issued iPads.',
-    link: '#carrier',
+    link: '/free-google-pixel-phone',
     linkText: 'Understand the full cost →',
   },
   {
     icon: '✳',
     title: 'Nonprofit technology programs',
     text: 'Local and national nonprofits may provide donated devices or reduced-cost refurbished technology. Verify coverage areas, program availability and whether the inventory includes Apple iPads.',
-    link: '#nonprofits',
+    link: '/free-google-pixel-phone',
     linkText: 'Explore nonprofits →',
   },
   {
     icon: '▣',
     title: 'Education & assistive technology',
     text: 'Schools and accessibility programs may offer a device loan, reuse program or targeted support. Ask whether the device is an iPad and whether it must be returned.',
-    link: '#education',
+    link: '/free-google-pixel-phone',
     linkText: 'See education resources →',
   },
   {
     icon: '↗',
     title: 'Carrier deals and installment offers',
     text: 'Carriers may advertise devices with monthly bill credits, service plans or installment agreements. Calculate total costs and early cancellation consequences.',
-    link: '#carrier',
+    link: '/free-google-pixel-phone',
     linkText: 'Compare offer conditions →',
   },
 ];
@@ -159,7 +159,7 @@ export default function RecommendedImprovedArticle() {
               tablets. Here's how to explore your options with confidence.
             </p>
             <div className="ip-btn-row">
-              <a className="ip-btn ip-primary" href="/government-tablet-complete-guide-to-eligibility-programs-providers-how-to-apply/">
+              <a className="ip-btn ip-primary" href="/recommended-improved-article">
                 Explore tablet programs ↗
               </a>
               <a className="ip-btn ip-outline" href="/check-eligibility/">
@@ -356,7 +356,7 @@ export default function RecommendedImprovedArticle() {
           <div className="ip-inline-note">
             <strong>Verify officially:</strong>{' '}
             <a
-              href="https://www.lifelinesupport.org/"
+              // href="https://www.lifelinesupport.org/"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: '#1158d1', fontWeight: 800 }}
@@ -441,7 +441,7 @@ export default function RecommendedImprovedArticle() {
                 <p>Refurbished technology and affordable computer access.</p>
                 <small>Device type and inventory must be confirmed</small>
               </div>
-              <a href="https://www.pcsforpeople.org/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Official website ↗
               </a>
             </div>
@@ -452,7 +452,7 @@ export default function RecommendedImprovedArticle() {
                 <p>Donation requests and case-by-case technology assistance.</p>
                 <small>Device type and inventory must be confirmed</small>
               </div>
-              <a href="https://www.computerswithcauses.org/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Official website ↗
               </a>
             </div>
@@ -463,7 +463,7 @@ export default function RecommendedImprovedArticle() {
                 <p>Technology access initiatives for eligible families and communities.</p>
                 <small>Device type and inventory must be confirmed</small>
               </div>
-              <a href="https://www.compudopt.org/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Official website ↗
               </a>
             </div>
@@ -474,7 +474,7 @@ export default function RecommendedImprovedArticle() {
                 <p>Support and resources for young people in foster care.</p>
                 <small>Device type and inventory must be confirmed</small>
               </div>
-              <a href="https://www.ifoster.org/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Official website ↗
               </a>
             </div>
@@ -485,7 +485,7 @@ export default function RecommendedImprovedArticle() {
                 <p>Affordable technology and digital-inclusion resources.</p>
                 <small>Device type and inventory must be confirmed</small>
               </div>
-              <a href="https://www.human-i-t.org/" target="_blank" rel="noopener noreferrer">
+              <a  target="_blank" rel="noopener noreferrer">
                 Official website ↗
               </a>
             </div>
@@ -515,7 +515,7 @@ export default function RecommendedImprovedArticle() {
                 Some devices must be returned.
               </p>
               <a
-                href="/government-tablet-complete-guide-to-eligibility-programs-providers-how-to-apply/"
+                href="/recommended-improved-article"
                 style={{ color: '#91e6ff', fontWeight: 800, fontSize: 12 }}
               >
                 Explore tablet assistance →
@@ -583,13 +583,13 @@ export default function RecommendedImprovedArticle() {
                 </div>
               </div>
               <div className="ip-carrier-links">
-                <a target="_blank" rel="noopener noreferrer" href="https://www.verizon.com/">
+                <a target="_blank" rel="noopener noreferrer" >
                   Verizon ↗
                 </a>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.t-mobile.com/">
+                <a target="_blank" rel="noopener noreferrer">
                   T-Mobile ↗
                 </a>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.att.com/">
+                <a target="_blank" rel="noopener noreferrer" >
                   AT&amp;T ↗
                 </a>
               </div>
@@ -689,7 +689,7 @@ export default function RecommendedImprovedArticle() {
             <a className="ip-btn ip-outline" href="/how-to-apply/">
               Read our application guide →
             </a>
-            <a className="ip-btn ip-outline" href="/documents-required/">
+            <a className="ip-btn ip-outline" href="/document">
               Documents for Lifeline →
             </a>
           </div>
@@ -736,7 +736,7 @@ export default function RecommendedImprovedArticle() {
             <p className="ip-mini-note" style={{ marginTop: 16 }}>
               For suspected scams, review advice at{' '}
               <a
-                href="https://reportfraud.ftc.gov/"
+                // href="https://reportfraud.ftc.gov/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'var(--ip-blue)', fontWeight: 800 }}
@@ -904,7 +904,7 @@ export default function RecommendedImprovedArticle() {
             <div className="ip-btn-row">
               <a
                 className="ip-btn ip-light"
-                href="/government-tablet-complete-guide-to-eligibility-programs-providers-how-to-apply/"
+                href="/recommended-improved-article"
               >
                 Browse tablet resources ↗
               </a>
