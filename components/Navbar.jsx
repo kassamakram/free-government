@@ -30,6 +30,7 @@ export default function Navbar() {
           
           <a href="/how-to-apply">How To Apply</a>
                     <a href="/recommended-improved-article">Article</a>
+                                        <a href="/free-google-pixel-phone">Free Google Pixel</a>
 
           <a href="#footer">Contact Us</a>
         </nav>
