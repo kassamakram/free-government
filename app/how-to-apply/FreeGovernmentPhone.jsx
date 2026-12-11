@@ -95,9 +95,6 @@ export default function FreeGovernmentPhone() {
       {/* Hero Section */}
       <section className="fg-hero">
         <div className="fg-wrap fg-hero-inner">
-          <div className="fg-crumb">
-            Home &nbsp; / &nbsp; Lifeline resources &nbsp; / &nbsp; <b>How to apply</b>
-          </div>
           <div className="fg-hero-top">
             <div className="fg-eyebrow">Free government phone application guide</div>
             <h1>
@@ -184,7 +181,7 @@ export default function FreeGovernmentPhone() {
               <a
                 href="https://www.usac.org/lifeline/consumer-eligibility/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 style={{ color: 'var(--fg-blue)', fontWeight: 800, fontSize: 12 }}
               >
                 Review official eligibility ↗
@@ -287,7 +284,7 @@ export default function FreeGovernmentPhone() {
               <p>{step.desc}</p>
               <a
                 href={step.url}
-                {...(isExternalLink ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...(isExternalLink ? { target: '_blank', rel: 'nofollow noopener noreferrer' } : {})}
               >
                 {step.cta} ↗
               </a>

@@ -422,9 +422,6 @@ export default function CheckEligibility() {
         {/* ===== HERO ===== */}
         <section className="cel-hero-v3">
           <div className="cel-container">
-            <div className="cel-elig-crumb">
-              HOME <span>/</span> LIFELINE <span>/</span> CHECK ELIGIBILITY
-            </div>
             <div className="cel-elig-hero-main">
               <div className="cel-elig-copy">
                 <div className="cel-elig-eyebrow">
@@ -951,7 +948,7 @@ export default function CheckEligibility() {
                   className="cel-btn"
                   href="https://cnm.universalservice.org/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                 >
                   Open Official Provider Finder ↗
                 </a>

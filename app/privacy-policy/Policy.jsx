@@ -335,9 +335,6 @@ export default function PolicyClient() {
           <div className="fwz-glow fwz-glow-one" />
           <div className="fwz-glow fwz-glow-two" />
           <div className="fwz-wrap fwz-hero-inner">
-            <div className="fwz-crumb">
-              HOME <span> / </span> LEGAL CENTER <span> / </span> PRIVACY POLICY
-            </div>
             <div className="fwz-hero-topline">
               <span className="fwz-pulse" />
               OUR PRIVACY COMMITMENT
@@ -678,7 +675,7 @@ export default function PolicyClient() {
                 <a
                   href="https://support.google.com/chrome/answer/95647"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                 >
                   Learn about browser cookie settings ↗
                 </a>
@@ -722,7 +719,7 @@ export default function PolicyClient() {
                       <a
                         href={l.href}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={/^https?:\/\//i.test(l.href) && !l.href.includes('freephonewirelesszone.com') ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
                       >
                         {l.text}
                       </a>

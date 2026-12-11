@@ -239,7 +239,6 @@ export default function Document() {
         <div className="dx-hero-bg" aria-hidden="true" />
         <div className="dx-wrap dx-hero-grid">
           <div>
-            <div className="dx-crumbs">Home / Guides / <b>Documents Required</b></div>
             <div className="dx-eyebrow">Lifeline application preparation</div>
             <h1>
               Get your <em>documents</em> ready to apply.
@@ -365,7 +364,7 @@ export default function Document() {
             </div>
             <div className="dx-gc-foot">
               <p>{g.note}</p>
-              <a href="https://www.lifelinesupport.org/supporting-documents/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.lifelinesupport.org/supporting-documents/" target="_blank" rel="nofollow noopener noreferrer">
                 Check official supporting documents ↗
               </a>
             </div>
@@ -495,7 +494,7 @@ export default function Document() {
               <p>
                 Never upload SSNs, Social Security cards, benefit statements, or identity documents to
                 our site. Use the verified official portal or participating provider’s process.{' '}
-                <a href="https://www.usac.org/lifeline/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.usac.org/lifeline/" target="_blank" rel="nofollow noopener noreferrer">
                   USAC document guidance ↗
                 </a>
               </p>

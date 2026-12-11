@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -17,11 +18,15 @@ export default function Navbar() {
   const closeMobile = () => setMobileMenuOpen(false);
 
   return (
+    <>
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="wrap nav">
         <a className="brand" href="/">
-          <span className="logo">◉</span>
-          <span>FreePhoneWirelessZone</span>
+          <img
+            className="logo-img"
+            src="/assets/logo.webp"
+            alt="FreePhoneWirelessZone"
+          />
         </a>
 
         <nav className="navlinks">
@@ -29,11 +34,10 @@ export default function Navbar() {
           <a href="/document">Document</a>
           
           <a href="/how-to-apply">How To Apply</a>
-                    <a href="/recommended-improved-article">Article</a>
-                                        <a href="/free-google-pixel-phone">Free Google Pixel</a>
-                                                                                <a href="/who-offers-free">Who Offers Free</a>
+                  
+                        <a href="/blog">Blog</a>
 
-          <a href="/#footer">Contact Us</a>
+          <a href="/contact">Contact Us</a>
         </nav>
 
         <div className="nav-right">
@@ -68,5 +72,7 @@ export default function Navbar() {
         </a>
       </nav>
     </header>
+    <Breadcrumbs />
+    </>
   );
 }

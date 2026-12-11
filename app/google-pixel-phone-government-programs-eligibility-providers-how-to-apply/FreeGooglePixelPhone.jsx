@@ -236,15 +236,6 @@ export default function FreeGooglePixelPhone() {
       
 
       <main className="px-container">
-        {/* Breadcrumbs */}
-        <div className="px-breadcrumbs">
-          <a href="/">Home</a>
-          <span>›</span>
-          <span>Blog</span>
-          <span>›</span>
-          <strong>Free Google Pixel Phone</strong>
-        </div>
-
         {/* HERO */}
         <section className="px-hero" aria-labelledby="px-main-heading">
           <div className="px-hero-visual">
@@ -334,7 +325,7 @@ export default function FreeGooglePixelPhone() {
 <h3 style={{ color: '#ffffff' }}>
   Know your options before applying.
 </h3>              <p>Compare possible Lifeline devices with carrier promotions.</p>
-              <a href="/who-offers-free">View comparison ↗</a>
+              <a href="/blog">View comparison ↗</a>
             </div>
           </aside>
 

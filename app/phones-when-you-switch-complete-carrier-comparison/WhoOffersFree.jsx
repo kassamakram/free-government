@@ -5,7 +5,7 @@ import {
   Smartphone, ArrowLeftRight, CalendarClock, ShieldAlert, CalendarDays,
   BadgeDollarSign, ClipboardCheck, CirclePlus, ReceiptText, RefreshCcw,
   Crown, Clock3, BookOpenCheck, ArrowUpRight, ShieldCheck, Plus, Minus,
-  ArrowUp, ChevronRight, Send, Share2, Link2, Mail, MessageCircle,
+  ArrowUp, Send, Share2, Link2, Mail, MessageCircle,
 } from "lucide-react";
 import "./who-offers-free.css";
 
@@ -151,10 +151,6 @@ export default function FreeOffersFree() {
     <div className="wof" id="top">
 
       <main className="wof-container">
-        <div className="wof-crumbs">
-          <a href="/">Home</a><ChevronRight size={12} /><a href="/recommended-improved-article">Blog</a><ChevronRight size={12} /><span>Carrier Comparison</span>
-        </div>
-
         {/* HERO */}
         <section className="wof-hero">
           <div className="wof-hero__text">

@@ -4,6 +4,35 @@ import { useEffect } from 'react';
 
 export default function InternalLinkBehavior() {
   useEffect(() => {
+    const applyExternalNofollow = () => {
+      document.querySelectorAll('a[href]').forEach((anchor) => {
+        const rawHref = anchor.getAttribute('href');
+        if (!rawHref || !/^https?:\/\//i.test(rawHref)) return;
+        try {
+          const url = new URL(rawHref, window.location.href);
+          const isOwnDomain =
+            url.origin === window.location.origin ||
+            url.hostname === 'freephonewirelesszone.com' ||
+            url.hostname.endsWith('.freephonewirelesszone.com');
+          if (isOwnDomain) return;
+
+          const existingRel = (anchor.getAttribute('rel') || '')
+            .split(/\s+/)
+            .filter(Boolean);
+          const nextRel = Array.from(
+            new Set([...existingRel, 'nofollow', 'noopener', 'noreferrer'])
+          ).join(' ');
+          anchor.setAttribute('rel', nextRel);
+        } catch {
+          // ignore malformed href
+        }
+      });
+    };
+
+    applyExternalNofollow();
+    const observer = new MutationObserver(applyExternalNofollow);
+    observer.observe(document.body, { childList: true, subtree: true });
+
     const handleInternalLink = (event) => {
       if (
         event.defaultPrevented ||
@@ -68,7 +97,10 @@ export default function InternalLinkBehavior() {
     };
 
     document.addEventListener('click', handleInternalLink, true);
-    return () => document.removeEventListener('click', handleInternalLink, true);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('click', handleInternalLink, true);
+    };
   }, []);
 
   return null;

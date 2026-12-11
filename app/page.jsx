@@ -21,12 +21,47 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import FaqSection from '../components/FaqSection';
 import Footer from '../components/Footer';
 import StateGuideModal from '../components/StateGuideModal';
+import JsonLd from '../components/JsonLd';
+import { buildPageSchema } from '../lib/seo';
+
+const HOME_FAQS = [
+  {
+    q: 'Which household qualify for free government phones?',
+    a: 'The income should be equal or below 135% as per the federal poverty guidelines or enrolled in a program like SNAP, Medicaid, or SSI.',
+  },
+  {
+    q: 'Can I reapply if denied before?',
+    a: 'Yes, You can definitely reapply after you become eligible for the program or you ensure to meet the criteria that became the reason for rejection before.',
+  },
+  {
+    q: 'How long does it take to get the application approved?',
+    a: 'The application approval only takes some minutes for approval, but sometimes it takes 1 to 3 business days.',
+  },
+  {
+    q: 'Why do I need to recertify each year?',
+    a: 'You have to recertify because the providers need to know that you are still eligible to use the service, and if you fail to recertify then you will lose the benefits.',
+  },
+  {
+    q: 'What are the documents that I need to apply for?',
+    a: 'Driver’s License, State ID, award letter/ benefit card from programs like SNAP, income proof, Birthdate, and address.',
+  },
+];
+
+const HOME_SCHEMA = buildPageSchema({
+  title: 'FreePhoneWirelessZone — Free Government Phone 2026 Lifeline Eligibility & Application',
+  description:
+    'Comprehensive information about checking eligibility, Lifeline program rules, supported phone models, and applying online.',
+  path: '/',
+  faqs: HOME_FAQS,
+  breadcrumbs: [{ name: 'Home', path: '/' }],
+});
 
 export default function Home() {
   const [activeGuideState, setActiveGuideState] = useState(null);
 
   return (
     <div className="site-container">
+      <JsonLd data={HOME_SCHEMA} />
       {/* 1. Header / Navbar */}
       <Navbar />
 

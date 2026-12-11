@@ -351,7 +351,7 @@ export default function CookiePolicy() {
                   May help us understand page views, traffic sources, interactions, and website performance. Only
                   applicable if this service has been installed and configured.
                 </p>
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                <a href="https://policies.google.com/privacy" target="_blank" rel="nofollow noopener noreferrer">
                   Review Google&apos;s privacy policy ↗
                 </a>
               </div>
@@ -362,7 +362,7 @@ export default function CookiePolicy() {
                   May use cookies or similar technologies to deliver, measure, and personalize ads where permitted.
                   Advertising partners have their own policies and controls.
                 </p>
-                <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+                <a href="https://policies.google.com/technologies/ads" target="_blank" rel="nofollow noopener noreferrer">
                   Google advertising technologies ↗
                 </a>
               </div>
@@ -394,7 +394,7 @@ export default function CookiePolicy() {
                 href="https://adssettings.google.com/"
                 className="fcp-btn"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
               >
                 Visit Google Ads Settings ↗
               </a>
@@ -455,7 +455,7 @@ export default function CookiePolicy() {
                   style={{ marginTop: 18 }}
                   href={currentBrowser.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                 >
                   View official browser instructions ↗
                 </a>

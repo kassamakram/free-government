@@ -6,7 +6,13 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h3>FreePhoneWirelessZone</h3>
+            <a className="footer-brand" href="/">
+              <img
+                className="footer-logo-img"
+                src="/assets/logo.webp"
+                alt="FreePhoneWirelessZone"
+              />
+            </a>
             <p style={{ marginTop: '14px', color: '#b9cde3' }}>
               FreePhoneWirelessZone is your premier 2026 resource for government-backed connectivity programs. We bridge the gap between low-income households and trusted service providers.
             </p>
@@ -15,7 +21,16 @@ export default function Footer() {
           <div>
             <h4>Quick Links</h4>
             <a href="/about">About Us</a>
+                        <a href="/document">Document</a>
+
+          
             <a href="/how-to-apply">How To Apply</a>
+                        <a href="/check-eligibility">Check Eligibility</a>
+                        <a href="/blog">Blog</a>
+
+          
+                        <a href="/contact">Contact Us</a>
+
           </div>
 
           <div>

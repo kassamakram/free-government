@@ -60,7 +60,7 @@ export default function Modal({ isOpen, onClose, title, content, linkUrl, linkTe
               className="btn dark" 
               href={linkUrl} 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel={/^https?:\/\//i.test(linkUrl) && !linkUrl.includes('freephonewirelesszone.com') ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
             >
               <span>{linkText || 'Visit official page'}</span>
               <ArrowUpRight size={16} />

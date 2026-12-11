@@ -145,9 +145,6 @@ export default function RecommendedImprovedArticle() {
       {/* Hero Section */}
       <section className="ip-hero" id="top">
         <div className="ip-container">
-          <div className="ip-breadcrumbs">
-            <a href="/">Home</a> / <span>Tablet resources</span> / <span>Apple iPad guide</span>
-          </div>
           <div className="ip-hero-center">
             <div className="ip-tag ip-eyebrow-line">THE APPLE IPAD RESOURCE GUIDE</div>
             <h1>

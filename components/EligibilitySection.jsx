@@ -214,7 +214,7 @@ export default function EligibilitySection() {
                     className="link"
                     href="https://aspe.hhs.gov/"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                   >
                     federal poverty guidelines
                   </a>
@@ -223,7 +223,7 @@ export default function EligibilitySection() {
                     className="link"
                     href="https://www.lifelinesupport.org/"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                   >
                     Lifeline Program
                   </a>

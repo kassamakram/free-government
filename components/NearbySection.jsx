@@ -16,7 +16,7 @@ export default function NearbySection() {
             className="btn btn-blue"
             style={{ marginTop: '26px' }}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
           >
             Find companies near me ↗
           </a>

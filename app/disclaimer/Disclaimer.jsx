@@ -48,8 +48,8 @@ const RULES = [
 
 const POLICY_LINKS = [
   { href: '/privacy-policy/', label: 'Privacy Policy' },
-  { href: '/terms-and-conditions/', label: 'Terms & Conditions' },
-  { href: '/about-us/', label: 'About Our Website' },
+  { href: '/terms-and-conditions', label: 'Terms & Conditions' },
+  { href: '/about', label: 'About Our Website' },
 ];
 
 export default function Disclaimer() {
@@ -144,9 +144,6 @@ export default function Disclaimer() {
         <section className="dwz-hero">
           <div className="dwz-wrap dwz-hero-grid">
             <div>
-              <div className="dwz-crumb">
-                Home <span>›</span> Legal information <span>›</span> Disclaimer
-              </div>
               <div className="dwz-eyebrow">Important website information</div>
               <h1>
                 Our <em>Disclaimer.</em>
@@ -354,10 +351,10 @@ export default function Disclaimer() {
                       distribute government phones.
                     </p>
                     <div className="dwz-link-strip">
-                      <a href="https://www.fcc.gov/" target="_blank" rel="noopener noreferrer">
+                      <a href="https://www.fcc.gov/" target="_blank" rel="nofollow noopener noreferrer">
                         Visit FCC.gov ↗
                       </a>
-                      <a href="https://www.lifelinesupport.org/" target="_blank" rel="noopener noreferrer">
+                      <a href="https://www.lifelinesupport.org/" target="_blank" rel="nofollow noopener noreferrer">
                         Official Lifeline support ↗
                       </a>
                     </div>

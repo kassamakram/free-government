@@ -301,14 +301,6 @@ export default function TermOfService() {
         <div className="tos-hero-rings" aria-hidden="true" />
         <div className="tos-container tos-hero-inner">
           <div className="tos-hero-left">
-            <div className="tos-breadcrumbs">
-              <a href="/">Home</a>
-              <span className="tos-bc-sep">›</span>
-              <span>Legal</span>
-              <span className="tos-bc-sep">›</span>
-              <span className="tos-bc-current">Terms of Service</span>
-            </div>
-
             <div className="tos-hero-eyebrow">
               ONLINE TERMS &amp; ACCEPTABLE USE POLICY
             </div>
