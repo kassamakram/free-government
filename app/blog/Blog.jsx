@@ -15,6 +15,22 @@ const HERO_IMG =
 
 const POSTS = [
   {
+    id: 14,
+    title: "Cintex Wireless Free iPhone: Eligibility, Available Models, Reviews & How to Apply",
+    cat: "Phones & Plans",
+    desc: "See which free iPhones Cintex lists for Lifeline customers, what upgrades cost, and how new sign-ups move to AirTalk Wireless.",
+    img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=900&q=80",
+    href: "/cintex-wireless-free-iphone-eligibility-available-models-reviews-how-to-apply",
+  },
+  {
+    id: 13,
+    title: "Total Wireless Guide: Plans, Free Phones, iPhone Deals, Coverage, and Costs",
+    cat: "Phones & Plans",
+    desc: "Compare Total Wireless plans, free phone offers, iPhone deals, coverage, hotspot limits, and what a free device really costs over a year.",
+    img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+    href: "/total-wireless-guide-plans-free-phones-iphone-deals-coverage-and-costs",
+  },
+  {
     id: 1,
     title: "Free Google Pixel Phone: Government Programs, Eligibility, Providers & How to Apply",
     cat: "Phones & Plans",

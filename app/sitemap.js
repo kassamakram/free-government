@@ -28,6 +28,16 @@ const ROUTES = [
     changeFrequency: "weekly",
     priority: 0.85,
   },
+  {
+    path: "/total-wireless-guide-plans-free-phones-iphone-deals-coverage-and-costs",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/cintex-wireless-free-iphone-eligibility-available-models-reviews-how-to-apply",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.4 },
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.4 },

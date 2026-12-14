@@ -63,6 +63,16 @@ const TRAILS = {
     { name: 'Blog', href: '/blog' },
     { name: 'Free Google Pixel Phone Guide' },
   ],
+  '/total-wireless-guide-plans-free-phones-iphone-deals-coverage-and-costs': [
+    { name: 'Home', href: '/' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Total Wireless Guide' },
+  ],
+  '/cintex-wireless-free-iphone-eligibility-available-models-reviews-how-to-apply': [
+    { name: 'Home', href: '/' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Cintex Wireless Free iPhone' },
+  ],
 };
 
 function titleFromSlug(slug) {
