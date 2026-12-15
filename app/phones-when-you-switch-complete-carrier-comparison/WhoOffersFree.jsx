@@ -10,7 +10,7 @@ import {
 import "./who-offers-free.css";
 
 const IMG = {
-  hero: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+  hero: "/assets/Who-Offers-Free-Phones-When-You-Switch.webp",
 };
 
 const NAV = ["Home", "Carrier comparison", "Prepaid phones", "FAQs", "Guides"];
@@ -166,7 +166,7 @@ export default function FreeOffersFree() {
             <a href="/free-google-pixel-phone" className="wof-btn">Explore carrier comparisons <ArrowUpRight size={16} /></a>
           </div>
           <div className="wof-hero__media">
-            <img src={IMG.hero} alt="Flagship smartphones on a pedestal" />
+            <img src={IMG.hero} alt="Wireless carriers offering free phones when switching providers" />
             <span className="wof-chip wof-chip--top"><ArrowUpRight size={14} /> Compare offers</span>
             <span className="wof-chip wof-chip--bottom"><ShieldCheck size={14} /> Understand the fine print</span>
           </div>

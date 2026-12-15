@@ -38,6 +38,46 @@ const ROUTES = [
     changeFrequency: "weekly",
     priority: 0.85,
   },
+  {
+    path: "/assurance-wireless-vs-life-wireless-which-government-phone-provider-is-better",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/gen-mobile-phone-lifeline-eligibility-plans-login-customer-support",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/assurance-wireless-vs-standup-wireless-which-government-phone-provider-is-better",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/t-mobile-free-iphone-17-deal-best-offers-requirements-how-to-qualify",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/airtalk-wireless-vs-truconnect-which-free-government-phone-provider-is-better",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/airtalk-wireless-free-iphone-eligible-iphone-models-requirements-how-to-apply",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/verizon-free-iphone-16-deal-eligibility-trade-in-offers-how-to-get-yours",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/motorola-phone",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.4 },
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.4 },

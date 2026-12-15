@@ -3,12 +3,12 @@ import JsonLd from '../../components/JsonLd';
 import { buildMetadata, buildPageSchema } from '../../lib/seo';
 
 const TITLE =
-  'Who Offers Free Phones When You Switch? Complete Carrier Comparison | FreePhoneWirelessZone';
+  'Who Offers Free Phones When You Switch? Complete Carrier Comparison  - Free Phone Wireless Zone';
 const DESCRIPTION =
-  'Compare postpaid and prepaid phone-switching deals, requirements, hidden costs, and carrier offers.';
+  'There are several carriers that offer free phones when you switch but the best deal depends on how you plan to use your service. Major postpaid carriers like';
 const PATH = '/phones-when-you-switch-complete-carrier-comparison';
 const IMAGE =
-  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85';
+  '/assets/Who-Offers-Free-Phones-When-You-Switch-Complete-Carrier-Comparison.webp';
 
 const FAQS = [
   {

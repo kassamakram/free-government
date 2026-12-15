@@ -3,13 +3,13 @@ import JsonLd from '../../components/JsonLd';
 import { buildMetadata, buildPageSchema } from '../../lib/seo';
 
 const TITLE =
-  'Total Wireless Guide: Plans, Free Phones, iPhone Deals, Coverage, and Costs | FreePhoneWirelessZone';
+  'Total Wireless Guide: Plans, Free Phones, iPhone Deals, Coverage, and Costs - Free Phone Wireless Zone';
 const DESCRIPTION =
-  'Compare Total Wireless plans, free phone offers, iPhone deals, coverage, hotspot limits, Lifeline, and the full cost of leaving with your phone.';
+  'A free phone can help you save today. The monthly bill decides how much you save over time. Before you choose Total Wireless, compare the device offer.';
 const PATH =
   '/total-wireless-guide-plans-free-phones-iphone-deals-coverage-and-costs';
 const IMAGE =
-  'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85';
+  '/assets/Total-Wireless-Guide-Plans-Free-Phones-iPhone-Deals-Coverage-and-Costs.webp';
 
 const FAQS = [
   {

@@ -2,12 +2,12 @@ import GovernmentHotspotDeviceGuideTopProvidersEligibilityClient from "./Governm
 import JsonLd from "../../components/JsonLd";
 import { buildMetadata, buildPageSchema } from "../../lib/seo";
 
-const TITLE = "Free Government Hotspot Device Guide | FreePhoneWirelessZone";
+const TITLE = "Free Government Hotspot Device Guide: Providers &amp; Eligibility";
 const DESCRIPTION =
-  "Free Government Hotspot Device Guide: Top Providers & Eligibility";
+  "Learn how to get a free government hotspot device, check eligibility, compare top providers, explore internet plans, and discover how to apply for available programs.";
 const PATH = "/government-hotspot-device-guide-top-providers-eligibility";
 const IMAGE =
-  "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=85";
+  "/assets/Free-Government-Hotspot-Device-Guide-Top-Providers-Eligibility.webp";
 
 const FAQS = [
   {

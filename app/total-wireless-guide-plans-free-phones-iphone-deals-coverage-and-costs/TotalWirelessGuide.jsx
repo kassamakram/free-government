@@ -65,10 +65,10 @@ export default function TotalWirelessGuide() {
             </div>
           </div>
           <div className="tw-hero-visual">
-            <img
-              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=85"
-              alt="Smartphone held in a person’s hand"
-            />
+           <img
+  src="/assets/Total-Wireless-Guide-Plans-Free-Phones.webp"
+  alt="Total Wireless guide covering phone plans, free phone offers, and eligible devices"
+/>
           </div>
         </section>
 

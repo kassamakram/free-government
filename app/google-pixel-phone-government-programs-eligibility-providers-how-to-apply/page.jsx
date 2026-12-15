@@ -2,9 +2,9 @@ import FreeGooglePixelPhoneClient from './FreeGooglePixelPhoneClient';
 import JsonLd from '../../components/JsonLd';
 import { buildMetadata, buildPageSchema } from '../../lib/seo';
 
-const TITLE = 'Free Google Pixel Phone Guide | FreePhoneWirelessZone';
+const TITLE = 'Free Google Pixel Phone: Government Programs, Eligibility, Providers &amp; How to Apply - Free Phone Wireless Zone';
 const DESCRIPTION =
-  'Free Google Pixel Phone: Government Programs, Eligibility, Providers & How to Apply';
+  'There is no government program that gives away free Google Pixel phones. The US government does not hand out Pixel devices directly. The only active federal';
 const PATH = '/google-pixel-phone-government-programs-eligibility-providers-how-to-apply';
 const IMAGE =
   'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85';

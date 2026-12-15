@@ -14,6 +14,75 @@ const HERO_IMG =
   "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85";
 
 const POSTS = [
+
+   {
+    id: 22,
+    title: "Assurance Wireless vs Life Wireless: Which Free Government Phone Provider Is Better?  - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "Both Assurance Wireless and Life Wireless offer free Lifeline phone service to eligible users but they are not the same. The phones, monthly data, network.",
+    img: "/assets/Assurance-Wireless-vs-Life-Wireless-Which-Free-Government-Phone-Provider-Is-Better.webp",
+    href: "/assurance-wireless-vs-life-wireless-which-government-phone-provider-is-better",
+  },
+ {
+    id: 21,
+    title: "Gen Mobile Free Phone: Lifeline Eligibility, Plans, Login &amp; Customer Support  - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "Gen Mobile is another hope for people qualifying with Lifeline to stay connected with free or low-cost wireless service. While it&#039;s free, their name is less.",
+    img: "/assets/Gen-Mobile-Free-Phone-Lifeline-Eligibilit-Plans-Login-Customer-Support.webp",
+    href: "/gen-mobile-phone-lifeline-eligibility-plans-login-customer-support",
+  },
+  {
+    id: 20,
+    title: "Assurance Wireless vs StandUp Wireless: Which Free Government Phone Provider Is Better? - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "Assurance Wireless and StandUp Wireless both offer Lifeline service to eligible customers. But picking the right provider feels tough. Their phone choices.",
+    img: "/assets/Assurance-Wireless-vs-StandUp-Wireless-Which-Free-Government-Phone-Provider-Is-Better.webp",
+    href: "/assurance-wireless-vs-standup-wireless-which-government-phone-provider-is-better",
+  },
+
+   {
+    id: 19,
+    title: "T-Mobile Free iPhone 17 Deal: Best Offers, Requirements &amp; How to Qualify  - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "T-Mobile is offering multiple iPhone deals for different models. However, they are not free like Lifeline but you have to meet a few hidden requirements to.",
+    img: "/assets/T-Mobile-Free-iPhone-17-Deal-Best-Offers-Requirements-How-to-Qualify.webp",
+    href: "/t-mobile-free-iphone-17-deal-best-offers-requirements-how-to-qualify",
+  },
+
+     {
+    id: 18,
+    title: "AirTalk Wireless vs TruConnect: Which Free Government Phone Provider Is Better?  - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "AirTalk Wireless and TruConnect are government supported phone providers. Both offer Lifeline benefits to people who meet the program rules. Eligible",
+    img: "/assets/AirTalk-Wireless-vs-TruConnect-Which-Free-Government-Phone-Provider-Is-Better-.webp",
+    href: "/airtalk-wireless-vs-truconnect-which-free-government-phone-provider-is-better",
+  },
+
+    {
+    id: 17,
+    title: "AirTalk Wireless Free iPhone: Eligible iPhone Models, Requirements &amp; How to Apply Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "Yes, AirTalk Wireless currently lists some iPhone and Android models at a $0 price for eligible customers. The free phone section includes older iPhones such.",
+    img: "/assets/AirTalk-Wireless-Free-iPhone-Eligible-iPhone-Models-Requirements-How-to-Apply-.webp",
+    href: "/airtalk-wireless-free-iphone-eligible-iphone-models-requirements-how-to-apply",
+  },
+    {
+    id: 16,
+    title: "Verizon Free iPhone 16 Deal: Eligibility, Trade-In Offers &amp; How to Get Yours Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "Verizon offers iPhone 16 deals that make the phone more affordable. Most offers require a qualifying Verizon plan. The device payments and credits run for.",
+    img: "/assets/verizon-free-iphone-16-deal-eligibility-trade-in-offers-how-to-get-yours.webp",
+    href: "/verizon-free-iphone-16-deal-eligibility-trade-in-offers-how-to-get-yours",
+  },
+
+   {
+    id: 15,
+    title: "Free Motorola Phone: Lifeline, Government Programs &amp; Carrier Deals - Free Phone Wireless Zone",
+    cat: "Phones & Plans",
+    desc: "A free Motorola phone sounds simple. Search online, apply for a government program, and wait for a new phone to arrive.",
+    img: "/assets/Free-Motorola-Phone-Lifeline-Government-Phone-Programs-Carrier-Deals.webp",
+    href: "/motorola-phone",
+  },
   {
     id: 14,
     title: "Cintex Wireless Free iPhone: Eligibility, Available Models, Reviews & How to Apply",
@@ -24,108 +93,51 @@ const POSTS = [
   },
   {
     id: 13,
-    title: "Total Wireless Guide: Plans, Free Phones, iPhone Deals, Coverage, and Costs",
+    title: "Total Wireless Guide: Plans, Free Phones, iPhone Deals, Coverage, and Costs - Free Phone Wireless Zone",
     cat: "Phones & Plans",
-    desc: "Compare Total Wireless plans, free phone offers, iPhone deals, coverage, hotspot limits, and what a free device really costs over a year.",
-    img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+    desc: "A free phone can help you save today. The monthly bill decides how much you save over time. Before you choose Total Wireless, compare the device offer.",
+    img: "/assets/Total-Wireless-Guide-Plans-Free-Phones-iPhone-Deals-Coverage-and-Costs.webp",
     href: "/total-wireless-guide-plans-free-phones-iphone-deals-coverage-and-costs",
   },
   {
     id: 1,
-    title: "Free Google Pixel Phone: Government Programs, Eligibility, Providers & How to Apply",
+    title: "Free Google Pixel Phone: Government Programs, Eligibility, Providers &amp; How to Apply - Free Phone Wireless Zone",
     cat: "Phones & Plans",
-    desc: "There is no government program that gives away free Google Pixel phones directly. Explore Lifeline-supported service, possible provider offers, and carrier promotions.",
+    desc: "There is no government program that gives away free Google Pixel phones. The US government does not hand out Pixel devices directly. The only active federal.",
     img: "https://cdn.vox-cdn.com/uploads/chorus_asset/file/24971367/236823_Pixel_8_8Pro_Watch2_VPavic_0012.jpg",
     href: "/google-pixel-phone-government-programs-eligibility-providers-how-to-apply",
   },
   {
     id: 2,
-    title: "Free Government Hotspot Device Guide: Top Providers & Eligibility",
+    title: "Free Government Hotspot Device Guide: Providers &amp; Eligibility",
     cat: "Internet",
-    desc: "Learn about standalone hotspot devices, eligibility requirements, public library lending, nonprofit support, and mobile hotspot providers.",
-    img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=85",
+    desc: "Learn how to get a free government hotspot device, check eligibility, compare top providers, explore internet plans, and discover how to apply for available programs.",
+    img: "/assets/Free-Government-Hotspot-Device-Guide-Top-Providers-Eligibility.webp",
     href: "/government-hotspot-device-guide-top-providers-eligibility",
   },
   {
     id: 3,
-    title: "Who Offers Free Phones When You Switch? Complete Carrier Comparison",
+    title: "Who Offers Free Phones When You Switch? Complete Carrier Comparison - Free Phone Wireless Zone",
     cat: "Providers",
-    desc: "Compare postpaid and prepaid carrier phone offers, trade-ins, bill credits, commitments, and hidden costs—all in one guide.",
-    img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+    desc: "There are several carriers that offer free phones when you switch but the best deal depends on how you plan to use your service. Major postpaid carriers like.",
+    img: "/assets/Who-Offers-Free-Phones-When-You-Switch-Complete-Carrier-Comparison.webp",
     href: "/phones-when-you-switch-complete-carrier-comparison",
   },
   {
     id: 4,
-    title: "Can You Get a Free Government Apple iPad?",
+    title: "Can You Get a Free Government Apple iPad? - Free Phone Wireless Zone",
     cat: "Phones & Plans",
-    desc: "There is no nationwide federal program guaranteeing a free Apple iPad. But nonprofits, schools, community programs and wireless promotions may offer free or affordable tablets. Here's how to explore your options with confidence.",
-    img: "https://images.unsplash.com/photo-1768219565623-501f93ae384b?auto=format&fit=crop&w=900&q=85",
+    desc: "Yes, you can get a free government Apple iPad but not directly from the US government. It comes to you indirectly via assistance programs, non profit donation.",
+    img: "/assets/Can-You-Get-a-Free-Government-Apple-iPad.webp",
     href: "/can-you-get-a-government-apple-ipad",
   },
-  {
-    id: 5,
-    title: "Lifeline Eligibility: How to Check If You May Qualify",
-    cat: "Eligibility",
-    desc: "How to understand the program requirements and find the official eligibility guidance.",
-    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85",
-    href: "/check-eligibility",
-  },
-  {
-    id: 6,
-    title: "How to Apply for a Free Government Phone",
-    cat: "Applications",
-    desc: "A practical guide to the application process and official next steps.",
-    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
-    href: "/how-to-apply",
-  },
-  {
-    id: 7,
-    title: "Documents Required for Phone Assistance",
-    cat: "Applications",
-    desc: "Prepare common documents used for identity and benefit verification.",
-    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
-    href: "/document",
-  },
-  {
-    id: 8,
-    title: "Free Phone Scams: Warning Signs to Know",
-    cat: "Safety",
-    desc: "Recognize suspicious offers and protect your personal information.",
-    img: "https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&w=900&q=85",
-    href: "/disclaimer",
-  },
-  {
-    id: 9,
-    title: "How to Switch Wireless Providers",
-    cat: "Phones & Plans",
-    desc: "What to check before switching service or transferring a number.",
-    img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85",
-    href: "/phones-when-you-switch-complete-carrier-comparison",
-  },
-  {
-    id: 10,
-    title: "Do You Qualify Through SNAP or Medicaid?",
-    cat: "Eligibility",
-    desc: "Program participation is often the fastest way to qualify for Lifeline.",
-    img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85",
-    href: "/check-eligibility",
-  },
-  {
-    id: 11,
-    title: "Affordable Connectivity Program: What Changed",
-    cat: "Internet",
-    desc: "What happened to the ACP and what low-cost internet options remain.",
-    img: "https://images.unsplash.com/photo-1785474445369-409f6acec42b?auto=format&fit=crop&w=900&q=85",
-    href: "/government-hotspot-device-guide-top-providers-eligibility",
-  },
-  {
-    id: 12,
-    title: "Free Phone Programs by State",
-    cat: "Eligibility",
-    desc: "How state-level eligibility rules and providers can affect your application.",
-    img: "https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=900&q=85",
-    href: "/how-to-apply",
-  },
+  
+
+
+ 
+
+  
+
 ];
 
 const CATEGORIES = [
